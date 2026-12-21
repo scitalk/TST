@@ -1,0 +1,16 @@
+{{- /* Archive card for posts without a stored `card`. */ -}}
+{{- $p := . -}}
+{{- $img := $p.Params.featured_image -}}
+{{- $c := "post hentry" }}{{ with $img }}{{ $c = "post has-post-thumbnail hentry" }}{{ end -}}
+<article
+class="{{ $c }} t-grid-common-col t-full-width t-article-post remove-featured-img-padding" itemtype="https://schema.org/CreativeWork" itemscope="itemscope">
+	<div class="{{ if not $img }}t-no-thumb {{ end }}blog-layout-4 t-article-inner">
+	<div class="post-content t-grid-common-col" >
+		<div class="t-blog-featured-section post-thumb">{{ with $img }}<div class="post-thumb-img-content post-thumb"><a href="{{ $p.RelPermalink }}" aria-label="Read: {{ $p.Title }}" ><img src="{{ . }}" class="w-post-image" alt="" itemprop="image" decoding="async" /></a></div>{{ end }}</div><h2 class="entry-title" itemprop="headline"><a href="{{ $p.RelPermalink }}" rel="bookmark">{{ $p.Title }}</a></h2>		<header class="entry-header t-blog-meta-container">
+			<div class="entry-meta">{{ partial "cat-links.html" $p }}<span class="posted-on"><span class="published" itemprop="datePublished"> {{ $p.Date.Format site.Params.dateFormat }} </span></span></div>		</header>
+					<p class="t-read-more-container read-more"> <a href="{{ $p.RelPermalink }}"> <span class="screen-reader-text">{{ $p.Title }}</span> Read More »</a></p>		<div class="entry-content clear"
+		itemprop="text"		>
+					</div>
+				</div>
+	</div> 
+	</article>

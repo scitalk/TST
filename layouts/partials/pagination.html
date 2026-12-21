@@ -1,0 +1,21 @@
+{{- /* Page numbers: first, last, current and its neighbours. */ -}}
+{{- $p := . }}{{ $cur := $p.PageNumber }}{{ $tot := $p.TotalPages -}}
+{{- if gt $tot 1 -}}
+{{- $items := slice -}}
+{{- if $p.HasPrev }}{{ $items = $items | append (printf `<a class="prev page-numbers" href="%s"><span class="t-left-arrow" aria-hidden="true">&larr;</span> Previous</a>` $p.Prev.URL) }}{{ end -}}
+{{- $dots := false -}}
+{{- range $i, $pg := $p.Pagers -}}
+{{- $num := add $i 1 -}}
+{{- if eq $num $cur -}}
+{{- $items = $items | append (printf `<span aria-current="page" class="page-numbers current">%d</span>` $num) }}{{ $dots = true -}}
+{{- else if or (le $num 1) (and (ge $num (sub $cur 1)) (le $num (add $cur 1))) (gt $num (sub $tot 1)) -}}
+{{- $items = $items | append (printf `<a class="page-numbers" href="%s">%d</a>` $pg.URL $num) }}{{ $dots = true -}}
+{{- else if $dots -}}
+{{- $items = $items | append `<span class="page-numbers dots">&hellip;</span>` }}{{ $dots = false -}}
+{{- end -}}
+{{- end -}}
+{{- if $p.HasNext }}{{ $items = $items | append (printf `<a class="next page-numbers" href="%s">Next <span class="t-right-arrow" aria-hidden="true">&rarr;</span></a>` $p.Next.URL) }}{{ end -}}
+<div class='t-pagination'><nav class="navigation pagination" aria-label="Post pagination">
+				<div class="nav-links">{{ delimit $items "\n" | safeHTML }}</div>
+		</nav></div>
+{{- end -}}

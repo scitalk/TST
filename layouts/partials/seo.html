@@ -1,0 +1,42 @@
+{{- /* SEO tags, from the `seo` list in front matter (same order as the live site).
+       On archive page 2+ the title, canonical, prev/next and schema are adjusted to match. */ -}}
+{{- $i := partial "pageinfo.html" . -}}
+{{- $n := $i.n }}{{ $total := $i.total }}{{ $base := $i.base -}}
+{{- $self := $base }}{{ if gt $n 1 }}{{ $self = printf "%spage/%d/" $base $n }}{{ end -}}
+{{- $stored := dict }}{{ if gt $n 1 }}{{ with .d.paged_seo }}{{ with index . (string $n) }}{{ $stored = . }}{{ end }}{{ end }}{{ end -}}
+{{ range .d.seo -}}
+{{- range $tag, $a := . -}}
+{{- if eq $tag "title" -}}
+{{- $t := $a }}{{ if $stored.title }}{{ $t = $stored.title }}{{ else if gt $n 1 }}{{ if findRE ` \| The Science Talk$` $t }}{{ $t = replaceRE ` \| The Science Talk$` (printf " | Page %d of %d | The Science Talk" $n $total) $t }}{{ else }}{{ $t = printf "%s | Page %d of %d" $t $n $total }}{{ end }}{{ end }}
+	<title>{{ $t }}</title>
+{{ else if eq $tag "schema" -}}
+{{- $s := $a -}}
+{{- if $stored.schema }}{{ $s = $stored.schema }}{{ else if gt $n 1 -}}
+{{- $base = replace $base "/" `\/` }}{{ $self = replace $self "/" `\/` -}}
+{{- $s = replace $s (printf `"url":"%s"` $base) (printf `"url":"%s"` $self) 1 -}}
+{{- $s = replace $s (printf `%s#breadcrumb` $base) (printf `%s#breadcrumb` $self) -}}
+{{- if findRE `"name":"[^"]*? \| The Science Talk"` $s 1 }}{{ $s = replaceRE `("name":"[^"]*?) \| The Science Talk"` (printf `$1 | Page %d of %d | The Science Talk"` $n $total) $s 1 }}{{ else }}{{ $s = replaceRE `("@type":"(?:CollectionPage|ProfilePage)"[^}]*?"name":"[^"]*)"` (printf `$1 | Page %d of %d"` $n $total) $s 1 }}{{ end -}}
+{{- $base = $i.base }}{{ if gt $n 1 }}{{ $self = printf "%spage/%d/" $base $n }}{{ end -}}
+{{- end }}
+	{{ printf `<script type="application/ld+json">%s</script>` $s | safeHTML }}
+{{ else if and (eq $tag "link") (in (slice "prev" "next") (index $a "rel")) -}}
+{{- else -}}
+{{- $attrs := "" -}}
+{{- range $k, $v := $a -}}
+{{- if and (gt $n 1) (eq $tag "link") (eq $k "href") (eq (index $a "rel") "canonical") }}{{ $v = $self }}{{ end -}}
+{{- $attrs = printf `%s %s="%s"` $attrs $k (htmlEscape $v) -}}
+{{- end }}
+	{{ printf "<%s%s />" $tag $attrs | safeHTML }}
+{{- if and (eq $tag "link") (eq (index $a "rel") "canonical") -}}
+{{- if gt $n 2 }}
+	{{ printf `<link rel="prev" href="%spage/%d/" />` $base (sub $n 1) | safeHTML }}
+{{- else if eq $n 2 }}
+	{{ printf `<link rel="prev" href="%s" />` $base | safeHTML }}
+{{- end -}}
+{{- if lt $n $total }}
+	{{ printf `<link rel="next" href="%spage/%d/" />` $base (add $n 1) | safeHTML }}
+{{- end -}}
+{{- end }}
+{{ end -}}
+{{- end -}}
+{{- end }}	

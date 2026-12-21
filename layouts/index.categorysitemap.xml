@@ -1,0 +1,1 @@
+{{- partial "xml/urlset.html" (dict "kinds" (slice "category") "pages" (partial "xml/terms.html" "category")) -}}

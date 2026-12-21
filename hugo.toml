@@ -1,0 +1,74 @@
+# The Science Talk (thesciencetalk.com)
+baseURL = "https://thesciencetalk.com/"
+languageCode = "en-US"
+title = "The Science Talk"
+timeZone = "UTC"
+enableRobotsTXT = false      # static/robots.txt is used as is
+disableKinds = ["RSS", "taxonomy", "section", "sitemap"]   # feeds and sitemaps are custom templates
+removePathAccents = false
+pluralizeListTitles = false
+capitalizeListTitles = false
+
+[pagination]
+  pagerSize = 20             # posts per archive page
+  path = "page"
+
+[taxonomies]
+  category = "category"
+  author = "author"
+  guest-name = "guest-name"
+
+[params]
+  description = "Professional Scientific Communication"
+  dateFormat = "January 2, 2006"
+  rssCreator = "Dr. Pranoti Kshirsagar"
+  [params.authors]             # author slug -> name shown in post bylines
+    thesciencetalk = "Pranoti Kshirsagar"
+    pranoti-kshirsagar = "Dr. Pranoti Kshirsagar"
+    claude-bot = "Claude bot"   # dc:creator in feeds for posts without a stored value
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+# RSS feeds at /feed/ (a folder URL is served from index.html, so the feed file is feed/index.html with XML inside).
+# The type has no file suffix on purpose: with .html Hugo minifies the feed as a web page and breaks the XML.
+[mediaTypes."application/feed"]
+  suffixes = [""]
+  delimiter = ""
+[outputFormats.feed]
+  mediaType = "application/feed"
+  baseName = "feed/index.html"
+  isPlainText = true
+  isHTML = false
+  noUgly = true
+[outputFormats.sitemapindex]
+  mediaType = "application/xml"
+  baseName = "sitemap_index"
+  isPlainText = true
+[outputFormats.postsitemap]
+  mediaType = "application/xml"
+  baseName = "post-sitemap"
+  isPlainText = true
+[outputFormats.pagesitemap]
+  mediaType = "application/xml"
+  baseName = "page-sitemap"
+  isPlainText = true
+[outputFormats.categorysitemap]
+  mediaType = "application/xml"
+  baseName = "category-sitemap"
+  isPlainText = true
+[outputFormats.guestsitemap]
+  mediaType = "application/xml"
+  baseName = "guest_names-sitemap"
+  isPlainText = true
+[outputFormats.authorsitemap]
+  mediaType = "application/xml"
+  baseName = "author-sitemap"
+  isPlainText = true
+
+[outputs]
+  home = ["HTML", "feed", "sitemapindex", "postsitemap", "pagesitemap", "categorysitemap", "guestsitemap", "authorsitemap"]
+  term = ["HTML", "feed"]
+
+[minify]
+  minifyOutput = true        # SEO: smaller HTML for Core Web Vitals (2026-12-16)

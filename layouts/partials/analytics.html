@@ -1,0 +1,52 @@
+{{- /* Google tag, Microsoft Clarity, MailerLite */ -}}
+<script src="https://www.googletagmanager.com/gtag/js?id=GT-K46PWQP2" async></script>
+<script>
+window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}
+gtag("set","linker",{"domains":["thesciencetalk.com"]});
+gtag("js", new Date());
+gtag("config", "GT-K46PWQP2");
+</script>
+<script>
+			(function(c, l, a, r, i, t, y) {
+				c[a] = c[a] || function() {
+					(c[a].q = c[a].q || []).push(arguments)
+				};
+				t = l.createElement(r);
+				t.async = 1;
+				t.src = "https://www.clarity.ms/tag/" + i + "";
+				y = l.getElementsByTagName(r)[0];
+				y.parentNode.insertBefore(t, y);
+			})(window, document, "clarity", "script", "nus29jre4g");
+		</script>
+<script>
+            (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
+                .push(arguments);},l=d.createElement(e),l.async=1,l.src=u,
+                n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})
+            (window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
+            ml('account', '27434');
+            ml('enablePopups', true);
+        </script>
+<script>
+(function () {
+  // 1) Flip this on from your browser once with ?admin=true; persists via cookie
+  const KEY = 'clarity_admin';
+  const url = new URL(window.location.href);
+  if (url.searchParams.get('admin') === 'true') {
+    // 1 year
+    document.cookie = KEY + '=1; path=/; max-age=' + (60*60*24*365);
+  }
+
+  // 2) Only tag sessions from this browser if cookie is present
+  const isAdmin = document.cookie.split('; ').includes(KEY + '=1');
+  if (!isAdmin) return;
+
+  // 3) Wait for Clarity to be available, then tag
+  var tries = 0, t = setInterval(function () {
+    if (typeof window.clarity === 'function') {
+      window.clarity('set', 'role', 'admin');
+      clearInterval(t);
+    }
+    if (++tries > 100) clearInterval(t); // stop after ~5s
+  }, 50);
+})();
+</script>

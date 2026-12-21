@@ -1,0 +1,1 @@
+{{ define "main" }}{{ if .Params.baked }}{{ .Content }}{{ else }}{{ partial "new-single.html" . }}{{ end }}{{ end }}

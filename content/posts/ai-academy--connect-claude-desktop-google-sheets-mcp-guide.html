@@ -1,0 +1,373 @@
+---
+title: "How to Connect Claude Desktop to Google Sheets via MCP: A Complete Setup Guide"
+date: "2026-03-25T07:50:38+00:00"
+lastmod: "2026-05-09T07:39:51+00:00"
+url: "/ai-academy/connect-claude-desktop-google-sheets-mcp-guide/"
+legacy_id: 17750
+entry: "post"
+category: ["ai-academy", "ai-integration-use-cases", "blog-perspectives", "news"]
+author: ["pranoti-kshirsagar"]
+css: ["layout-2", "blocks-12"]
+seo: 
+  - "title": "Connect Claude Desktop to Google Sheets via MCP | TST"
+  - "meta": 
+      "name": "description"
+      "content": "Claude Desktop Google Sheets MCP setup: read, write, and update spreadsheets using plain language. A step-by-step guide for researchers and knowledge workers."
+  - "link": 
+      "rel": "canonical"
+      "href": "https://thesciencetalk.com/ai-academy/connect-claude-desktop-google-sheets-mcp-guide/"
+  - "meta": 
+      "property": "og:locale"
+      "content": "en_US"
+  - "meta": 
+      "property": "og:type"
+      "content": "article"
+  - "meta": 
+      "property": "og:title"
+      "content": "How to Connect Claude Desktop to Google Sheets via MCP: A Complete Setup Guide"
+  - "meta": 
+      "property": "og:description"
+      "content": "Claude Desktop Google Sheets MCP setup: read, write, and update spreadsheets using plain language. A step-by-step guide for researchers and knowledge workers."
+  - "meta": 
+      "property": "og:url"
+      "content": "https://thesciencetalk.com/ai-academy/connect-claude-desktop-google-sheets-mcp-guide/"
+  - "meta": 
+      "property": "og:site_name"
+      "content": "The Science Talk"
+  - "meta": 
+      "property": "article:published_time"
+      "content": "2026-03-25T07:50:38+00:00"
+  - "meta": 
+      "property": "article:modified_time"
+      "content": "2026-05-09T07:39:51+00:00"
+  - "meta": 
+      "property": "og:image"
+      "content": "https://thesciencetalk.com/images/2026/03/claude-ai-logo-connected-google-sheets-via-mcp-integration.webp"
+  - "meta": 
+      "property": "og:image:width"
+      "content": "800"
+  - "meta": 
+      "property": "og:image:height"
+      "content": "500"
+  - "meta": 
+      "property": "og:image:type"
+      "content": "image/png"
+  - "meta": 
+      "name": "author"
+      "content": "Dr. Pranoti Kshirsagar"
+  - "meta": 
+      "name": "twitter:label1"
+      "content": "Written by"
+  - "meta": 
+      "name": "twitter:data1"
+      "content": "Dr. Pranoti Kshirsagar"
+  - "meta": 
+      "name": "twitter:label2"
+      "content": "Est. reading time"
+  - "meta": 
+      "name": "twitter:data2"
+      "content": "3 minutes"
+  - "schema": "{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"Article\",\"@id\":\"https:\\/\\/thesciencetalk.com\\/ai-academy\\/connect-claude-desktop-google-sheets-mcp-guide\\/#article\",\"isPartOf\":{\"@id\":\"https:\\/\\/thesciencetalk.com\\/ai-academy\\/connect-claude-desktop-google-sheets-mcp-guide\\/\"},\"author\":{\"name\":\"Dr. Pranoti Kshirsagar\",\"@id\":\"https:\\/\\/thesciencetalk.com\\/#\\/schema\\/person\\/7f2c7f375ed55075f0c5f114d070cc4a\"},\"headline\":\"How to Connect Claude Desktop to Google Sheets via MCP: A Complete Setup Guide\",\"datePublished\":\"2026-03-25T07:50:38+00:00\",\"dateModified\":\"2026-05-09T07:39:51+00:00\",\"mainEntityOfPage\":{\"@id\":\"https:\\/\\/thesciencetalk.com\\/ai-academy\\/connect-claude-desktop-google-sheets-mcp-guide\\/\"},\"wordCount\":610,\"publisher\":{\"@id\":\"https:\\/\\/thesciencetalk.com\\/#organization\"},\"image\":{\"@id\":\"https:\\/\\/thesciencetalk.com\\/ai-academy\\/connect-claude-desktop-google-sheets-mcp-guide\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/thesciencetalk.com\\/images\\/2026\\/03\\/claude-ai-logo-connected-google-sheets-via-mcp-integration.webp\",\"articleSection\":[\"AI Academy\",\"AI Integration Use Cases\",\"Blog\",\"News\"],\"inLanguage\":\"en-US\"},{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/thesciencetalk.com\\/ai-academy\\/connect-claude-desktop-google-sheets-mcp-guide\\/\",\"url\":\"https:\\/\\/thesciencetalk.com\\/ai-academy\\/connect-claude-desktop-google-sheets-mcp-guide\\/\",\"name\":\"Connect Claude Desktop to Google Sheets via MCP | TST\",\"isPartOf\":{\"@id\":\"https:\\/\\/thesciencetalk.com\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/thesciencetalk.com\\/ai-academy\\/connect-claude-desktop-google-sheets-mcp-guide\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/thesciencetalk.com\\/ai-academy\\/connect-claude-desktop-google-sheets-mcp-guide\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/thesciencetalk.com\\/images\\/2026\\/03\\/claude-ai-logo-connected-google-sheets-via-mcp-integration.webp\",\"datePublished\":\"2026-03-25T07:50:38+00:00\",\"dateModified\":\"2026-05-09T07:39:51+00:00\",\"description\":\"Claude Desktop Google Sheets MCP setup: read, write, and update spreadsheets using plain language. A step-by-step guide for researchers and knowledge workers.\",\"breadcrumb\":{\"@id\":\"https:\\/\\/thesciencetalk.com\\/ai-academy\\/connect-claude-desktop-google-sheets-mcp-guide\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/thesciencetalk.com\\/ai-academy\\/connect-claude-desktop-google-sheets-mcp-guide\\/\"]}]},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/thesciencetalk.com\\/ai-academy\\/connect-claude-desktop-google-sheets-mcp-guide\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"The Science Talk\",\"item\":\"https:\\/\\/thesciencetalk.com\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"How to Connect Claude Desktop to Google Sheets via MCP: A Complete Setup Guide\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/thesciencetalk.com\\/#website\",\"url\":\"https:\\/\\/thesciencetalk.com\\/\",\"name\":\"The Science Talk\",\"description\":\"Professional Scientific Communication\",\"publisher\":{\"@id\":\"https:\\/\\/thesciencetalk.com\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/thesciencetalk.com\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/thesciencetalk.com\\/#organization\",\"name\":\"The Science Talk\",\"url\":\"https:\\/\\/thesciencetalk.com\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/thesciencetalk.com\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/thesciencetalk.com\\/images\\/2024\\/05\\/science-talk-logo-high-resolution-2.webp\",\"contentUrl\":\"https:\\/\\/thesciencetalk.com\\/images\\/2024\\/05\\/science-talk-logo-high-resolution-2.webp\",\"width\":1498,\"height\":1498,\"caption\":\"The Science Talk\"},\"image\":{\"@id\":\"https:\\/\\/thesciencetalk.com\\/#\\/schema\\/logo\\/image\\/\"},\"sameAs\":[\"https:\\/\\/www.instagram.com\\/thescience_talk\\/\",\"https:\\/\\/www.tiktok.com\\/@the_sciencetalk\",\"https:\\/\\/bsky.app\\/profile\\/thesciencetalk.bsky.social\",\"https:\\/\\/www.linkedin.com\\/company\\/the-science-talk\\/?viewAsMember=true\",\"https:\\/\\/www.youtube.com\\/channel\\/UCDtRE-aG-90H6FalLYaAiaQ\"],\"description\":\"We help scientists and innovation-driven companies turn complex ideas into content that connects. Podcast. Strategy. Branding. Done right, and done for you.\",\"email\":\"contact@thesciencetalk.com\",\"legalName\":\"The Science Talk\",\"foundingDate\":\"2018-01-16\",\"vatID\":\"DE359834762\",\"numberOfEmployees\":{\"@type\":\"QuantitativeValue\",\"minValue\":\"1\",\"maxValue\":\"10\"},\"publishingPrinciples\":\"https:\\/\\/thesciencetalk.com\\/about-the-science-talk\\/\",\"ownershipFundingInfo\":\"https:\\/\\/thesciencetalk.com\\/about-the-science-talk\\/\",\"actionableFeedbackPolicy\":\"https:\\/\\/thesciencetalk.com\\/contact-us\\/\"},{\"@type\":\"Person\",\"@id\":\"https:\\/\\/thesciencetalk.com\\/#\\/schema\\/person\\/7f2c7f375ed55075f0c5f114d070cc4a\",\"name\":\"Dr. Pranoti Kshirsagar\",\"image\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/2408dd7f27eff38cb31dc0a9252e08663a9544b766f733d3376f1cf18afb3cb2?s=96&d=mm&r=g\",\"url\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/2408dd7f27eff38cb31dc0a9252e08663a9544b766f733d3376f1cf18afb3cb2?s=96&d=mm&r=g\",\"contentUrl\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/2408dd7f27eff38cb31dc0a9252e08663a9544b766f733d3376f1cf18afb3cb2?s=96&d=mm&r=g\",\"caption\":\"Dr. Pranoti Kshirsagar\"},\"sameAs\":[\"https:\\/\\/pranoti.thesciencetalk.com\\/about\\/\",\"https:\\/\\/www.linkedin.com\\/in\\/pranoti-kshirsagar\\/\"],\"honorificSuffix\":\"PhD\",\"award\":[\"IOP Award for Innovation Public Engagement and Science Communication\"],\"knowsAbout\":[\"AI automation\",\"AI integration\",\"grant proposal writing\",\"podcast productions\",\"European research and innovation funding\"],\"knowsLanguage\":[\"English\",\"Marathi\",\"Hindi\"],\"url\":\"https:\\/\\/thesciencetalk.com\\/author\\/pranoti-kshirsagar\\/\"}]}"
+page_type: "Blog"
+body_class: "single single-post embed-responsive m-menu-primary t-desktop t-plain-container t-no-sidebar t-single-post t-hfb-header"
+card: "<article\nclass=\"post has-post-thumbnail hentry t-grid-common-col t-full-width t-article-post remove-featured-img-padding\" itemtype=\"https://schema.org/CreativeWork\" itemscope=\"itemscope\">\n\t\t<div class=\"blog-layout-4 t-article-inner\">\n\t<div class=\"post-content t-grid-common-col\" >\n\t\t<div class=\"t-blog-featured-section post-thumb\"><div class=\"post-thumb-img-content post-thumb\"><a href=\"/ai-academy/connect-claude-desktop-google-sheets-mcp-guide/\" aria-label=\"Read: How to Connect Claude Desktop to Google Sheets via MCP: A Complete Setup Guide\" ><img width=\"800\" height=\"500\" src=\"/images/2026/03/claude-ai-logo-connected-google-sheets-via-mcp-integration.webp\" class=\"w-post-image\" alt=\"Claude AI logo connected to Google Sheets via MCP — integration setup guide\" itemprop=\"image\" decoding=\"async\" /></a></div></div><h2 class=\"entry-title\" itemprop=\"headline\"><a href=\"/ai-academy/connect-claude-desktop-google-sheets-mcp-guide/\" rel=\"bookmark\">How to Connect Claude Desktop to Google Sheets via MCP: A Complete Setup Guide</a></h2>\t\t<header class=\"entry-header t-blog-meta-container\">\n\t\t\t<div class=\"entry-meta\"><span class=\"cat-links\"><a href=\"/category/ai-academy/\" rel=\"category tag\">AI Academy</a>, <a href=\"/category/news/ai-integration-use-cases/\" rel=\"category tag\">AI Integration Use Cases</a>, <a href=\"/category/news/blog-perspectives/\" rel=\"category tag\">Blog</a>, <a href=\"/category/news/\" rel=\"category tag\">News</a></span> | <span class=\"posted-on\"><span class=\"published\" itemprop=\"datePublished\"> March 25, 2026 </span></span></div>\t\t</header>\n\t\t<p class=\"read-more\"> <a href=\"/ai-academy/connect-claude-desktop-google-sheets-mcp-guide/\"> <span class=\"screen-reader-text\">How to Connect Claude Desktop to Google Sheets via MCP: A Complete Setup Guide</span> Read More »</a></p>\t\t<div class=\"entry-content clear\"\n\t\titemprop=\"text\"\t\t>\n\t\t\t\t\t</div>\n\t</div>\n</div> \n\t</article>"
+featured_image: "/images/2026/03/claude-ai-logo-connected-google-sheets-via-mcp-integration.webp"
+baked: true
+sitemap_live: 
+  "lastmod": "2026-05-09T07:39:51+00:00"
+  "images": ["https://thesciencetalk.com/images/2026/03/claude-ai-logo-connected-google-sheets-via-mcp-integration.webp"]
+---
+<div id="content" class="site-content">
+		<div class="t-container">
+		
+
+	<div id="primary" class="content-area primary">
+
+		
+					<main id="main" class="site-main">
+				
+
+<article
+class="post hentry t-article-single" itemtype="https://schema.org/CreativeWork" itemscope="itemscope">
+
+		<div class="t-breadcrumbs-wrapper">
+		<div class="t-breadcrumbs-inner">
+			<div id="t-breadcrumbs-seo" ><span><span><a href="/">The Science Talk</a></span> ≫ <span class="breadcrumb_last" aria-current="page">How to Connect Claude Desktop to Google Sheets via MCP: A Complete Setup Guide</span></span></div>		</div>
+	</div>
+	
+	
+<div class="t-no-thumb">
+
+	
+	
+		<header class="entry-header t-no-thumbnail">
+
+			
+			<h1 class="entry-title" itemprop="headline">How to Connect Claude Desktop to Google Sheets via MCP: A Complete Setup Guide</h1><div class="entry-meta">By <span class="author" itemtype="https://schema.org/Person" itemscope="itemscope" itemprop="author">			<a title="View all posts by Dr. Pranoti Kshirsagar"
+				href="/author/pranoti-kshirsagar/" rel="author"
+				class="url fn n" itemprop="url"				>
+				<span itemprop="name"				>
+				Dr. Pranoti Kshirsagar			</span>
+			</a>
+		</span>
+
+		 / <span class="posted-on"><span class="published" itemprop="datePublished"> March 25, 2026 </span></span></div>
+			
+		</header>
+
+	
+	
+	<div class="entry-content clear"
+	data-t-blocks-layout="true" itemprop="text"	>
+
+		
+		
+<div class="b-columns is-layout-flex lay-core-columns-is-layout-7387b849 b-columns-is-layout-flex">
+<div class="b-column is-layout-flow" style="flex-basis:70%">
+<div style="background:#1d2c49;border-radius:10px;padding:1.25rem 1.5rem;margin-bottom:1.5rem"><p style="margin:0 0 0.5rem 0;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.12em;color:rgba(255,255,255,0.6);font-weight:700">Tech stack this works for</p><div style="display:flex;flex-wrap:wrap;gap:0.4rem"><span style="background:rgba(255,87,87,0.25);color:#ff8080;border-radius:4px;padding:0.2rem 0.65rem;font-weight:600;font-size:0.8rem">Claude Desktop</span><span style="background:rgba(255,87,87,0.25);color:#ff8080;border-radius:4px;padding:0.2rem 0.65rem;font-weight:600;font-size:0.8rem">Google Sheets</span><span style="background:rgba(255,87,87,0.25);color:#ff8080;border-radius:4px;padding:0.2rem 0.65rem;font-weight:600;font-size:0.8rem">Google Drive API</span><span style="background:rgba(255,87,87,0.25);color:#ff8080;border-radius:4px;padding:0.2rem 0.65rem;font-weight:600;font-size:0.8rem">MCP</span><span style="background:rgba(255,87,87,0.25);color:#ff8080;border-radius:4px;padding:0.2rem 0.65rem;font-weight:600;font-size:0.8rem">OAuth 2.0</span><span style="background:rgba(255,87,87,0.25);color:#ff8080;border-radius:4px;padding:0.2rem 0.65rem;font-weight:600;font-size:0.8rem">macOS / Windows</span></div></div>
+
+
+
+<p>Connecting Claude Desktop directly to Google Sheets via MCP removes one of the most persistent friction points in knowledge work: switching between AI and data. Once the connection is live, you can read, write, update, and analyse spreadsheet data using plain language — without leaving Claude.</p>
+
+
+
+<p>This post covers what the integration enables and what you need to get started. The complete step-by-step setup — copy-paste config JSON, every authentication screen, and exact fixes for the errors that catch most people out — is in the companion guide.</p>
+
+
+
+<h2 class="b-heading" id="h-what-the-integration-enables">What the integration enables</h2>
+
+
+
+<ul class="b-list">
+<li>“List all my spreadsheets”</li>
+
+
+
+<li>“Read data from A1:E10 in my Budget spreadsheet”</li>
+
+
+
+<li>“Update cell B5 in Sheet1 to Completed”</li>
+
+
+
+<li>“Create a new spreadsheet called Q2 Revenue Tracker”</li>
+
+
+
+<li>“Append these rows to my project log”</li>
+</ul>
+
+
+
+<p>The MCP server exposes 19 tools covering read, write, batch operations, formatting, and sharing — all accessible directly from a Claude conversation.</p>
+
+
+
+<div style="border-left:3px solid #FF5757;background:#f9f7f4;border-radius:0 8px 8px 0;padding:1.25rem 1.5rem;margin:2rem 0">
+  <p style="margin:0 0 0.75rem;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#FF5757">Get the step by step guide</p>
+  <p style="margin:0 0 0.5rem;font-size:0.9rem;color:#1d2c49;line-height:1.6;display:flex;align-items:flex-start;gap:0.5rem"><span style="color:#FF5757;font-weight:700;flex-shrink:0">✓</span> Read, write and update any Google Sheet directly from Claude</p>
+  <p style="margin:0 0 0.5rem;font-size:0.9rem;color:#1d2c49;line-height:1.6;display:flex;align-items:flex-start;gap:0.5rem"><span style="color:#FF5757;font-weight:700;flex-shrink:0">✓</span> No more CSV exports or manual data entry</p>
+  <p style="margin:0 0 1.1rem;font-size:0.9rem;color:#1d2c49;line-height:1.6;display:flex;align-items:flex-start;gap:0.5rem"><span style="color:#FF5757;font-weight:700;flex-shrink:0">✓</span> High functioning MCP set up in under 30 minutes</p>
+  <a href="https://buy.stripe.com/9B614n7699puePn0jm8Ra0o" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#FF5757;color:#ffffff;padding:0.65rem 1.25rem;border-radius:6px;font-weight:700;font-size:0.9rem;text-decoration:none">Get the guide — €12 →</a>
+  <p style="margin:0.6rem 0 0;font-size:0.78rem;color:#888">9 pages  ·  Instant PDF delivery</p>
+</div>
+
+
+
+<h2 class="b-heading" id="h-what-you-need-before-you-start">What you need before you start</h2>
+
+
+
+<ul class="b-list">
+<li><strong>Claude Desktop</strong> — latest version on macOS or Windows</li>
+
+
+
+<li><strong>A Google account</strong> — personal Gmail or Google Workspace</li>
+
+
+
+<li><strong>A Google Cloud project</strong> — free to create at <a href="https://console.cloud.google.com/" target="_blank" rel="noopener noreferrer">console.cloud.google.com</a></li>
+
+
+
+<li><strong>Terminal/command line access</strong> — for a small number of commands</li>
+
+
+
+<li><strong>uv package manager</strong> — installed during setup</li>
+</ul>
+
+
+
+<p>No prior cloud experience needed — the companion guide walks through each of these from scratch, with screenshots at every step.</p>
+
+
+
+<h2 class="b-heading" id="h-the-setup-six-steps">The setup: Six steps</h2>
+
+
+
+<p>The setup uses <strong>OAuth 2.0 authentication</strong> — the recommended route for solo users and small teams. It works with any Google account and does not require organisation-level admin access. The six steps cover enabling Google APIs, creating OAuth credentials, installing the uv package manager, configuring Claude Desktop, authenticating, and testing the connection.</p>
+
+
+
+<p>The most common failure point is the Claude Desktop config file: the full uvx path must be used rather than just <code>uvx</code>. The guide includes the exact copy-paste JSON so there is no guesswork.</p>
+
+
+
+<h2 class="b-heading" id="h-common-errors-all-covered-in-the-guide">Common errors — All covered in the guide</h2>
+
+
+
+<p>Seven errors come up repeatedly in this setup. The complete guide includes the exact cause and fix for each — so you can work through them in minutes rather than hours:</p>
+
+
+
+<ul class="b-list">
+<li>Service account key creation blocked by org policy</li>
+
+
+
+<li>“Drive API not enabled” error</li>
+
+
+
+<li>MCP not loading in Claude Desktop</li>
+
+
+
+<li>Browser does not open on first launch</li>
+
+
+
+<li>“Permission denied” on a specific spreadsheet</li>
+
+
+
+<li>Wrong Google Cloud project selected</li>
+
+
+
+<li>Config changes not taking effect after restart</li>
+</ul>
+
+
+
+<p>Once Claude Desktop is connected to Google Sheets, the practical applications expand quickly — from automated data entry and project tracking to direct analysis of research datasets without leaving a conversation. For a deeper look at how this integration works in a real workflow, see the <a href="https://pranoti.thesciencetalk.com/case-studies/google-sheets-mcp/" target="_blank" rel="noopener">Google Sheets MCP case study</a>.</p>
+
+
+
+<div style="border-left:3px solid #FF5757;background:#f9f7f4;border-radius:0 8px 8px 0;padding:1.25rem 1.5rem;margin:2rem 0 0">
+  <p style="margin:0 0 0.4rem;font-size:0.95rem;font-weight:700;color:#1d2c49">Ready to set this up?</p>
+  <p style="margin:0 0 0.85rem;font-size:0.9rem;color:#444;line-height:1.6">The complete guide gives you everything in one place — copy-paste config, full OAuth walkthrough, and all 7 troubleshooting fixes. Set up in 30 minutes.</p>
+  <p style="margin:0 0 1rem;font-size:0.82rem;color:#666">9 pages  ·  Instant PDF delivery  ·  €12</p>
+  <a href="https://buy.stripe.com/9B614n7699puePn0jm8Ra0o" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#FF5757;color:#ffffff;padding:0.65rem 1.25rem;border-radius:6px;font-weight:700;font-size:0.9rem;text-decoration:none">Get the guide — €12 →</a>
+</div>
+</div>
+
+
+
+<div class="b-column is-layout-flow" style="flex-basis:30%">
+<div class="b-group has-background is-layout-flow" style="border-top-color:#EADBC4;border-top-width:3px;background-color:#f9f7f4;padding-top:1.25rem;padding-right:1.25rem;padding-bottom:1.25rem;padding-left:1.25rem">
+<div style="margin-top:1rem;background:linear-gradient(145deg,#1d2c49 0%,#2a3f6b 100%);border-radius:12px;padding:1.5rem;box-shadow:0 4px 20px rgba(29,44,73,0.18)">
+  <p style="margin:0 0 0.3rem 0;font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:rgba(255,255,255,0.5)">AI Integration Guide</p>
+  <p style="margin:0 0 1rem 0;font-size:1.05rem;font-weight:700;color:#ffffff;line-height:1.3">Claude Connected to Google Sheets via MCP</p>
+  <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:1rem;margin-bottom:1rem">
+    <p style="margin:0 0 0.5rem 0;font-size:0.82rem;color:rgba(255,255,255,0.9);line-height:1.55;display:flex;align-items:flex-start;gap:0.4rem"><span style="color:#FF5757;font-weight:700;flex-shrink:0">✓</span> Read, write and update any Sheet — using plain language</p>
+    <p style="margin:0 0 0.5rem 0;font-size:0.82rem;color:rgba(255,255,255,0.9);line-height:1.55;display:flex;align-items:flex-start;gap:0.4rem"><span style="color:#FF5757;font-weight:700;flex-shrink:0">✓</span> No CSV exports, no manual data entry</p>
+    <p style="margin:0 0 1rem 0;font-size:0.82rem;color:rgba(255,255,255,0.9);line-height:1.55;display:flex;align-items:flex-start;gap:0.4rem"><span style="color:#FF5757;font-weight:700;flex-shrink:0">✓</span> Fully connected in under 30 minutes</p>
+  </div>
+  <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:0.85rem;margin-bottom:1rem">
+    <p style="margin:0 0 0.35rem 0;font-size:0.78rem;color:rgba(255,255,255,0.55);line-height:1.5;display:flex;align-items:flex-start;gap:0.4rem"><span style="flex-shrink:0">→</span> Copy-paste config JSON</p>
+    <p style="margin:0 0 0.35rem 0;font-size:0.78rem;color:rgba(255,255,255,0.55);line-height:1.5;display:flex;align-items:flex-start;gap:0.4rem"><span style="flex-shrink:0">→</span> Full OAuth walkthrough</p>
+    <p style="margin:0 0 0.35rem 0;font-size:0.78rem;color:rgba(255,255,255,0.55);line-height:1.5;display:flex;align-items:flex-start;gap:0.4rem"><span style="flex-shrink:0">→</span> 7 troubleshooting fixes</p>
+    <p style="margin:0;font-size:0.78rem;color:rgba(255,255,255,0.55);line-height:1.5;display:flex;align-items:flex-start;gap:0.4rem"><span style="flex-shrink:0">→</span> Security checklist</p>
+  </div>
+  <a href="https://buy.stripe.com/9B614n7699puePn0jm8Ra0o" target="_blank" rel="noopener noreferrer" style="display:block;background:#FF5757;color:#ffffff;text-align:center;padding:0.8rem 1rem;border-radius:8px;font-weight:700;font-size:0.8rem;text-decoration:none;letter-spacing:0.01em">Get the guide — €12 →</a>
+  <p style="margin:0.75rem 0 0;font-size:0.72rem;color:rgba(255,255,255,0.4);text-align:center">9 pages  ·  Instant PDF delivery</p>
+</div>
+
+
+
+<h3 class="b-heading has-text-color" id="h-you-might-be-interested-in" style="color:#888888;margin-top:0;margin-bottom:0.75rem;font-size:0.8rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase">You might be interested in</h3>
+
+
+
+<p style="font-size:0.78rem"><a href="/news/blog-perspectives/connect-wordpress-claude-desktop-mcp-guide/" target="_blank" rel="noopener">Connect WordPress to Claude Desktop via MCP</a></p>
+
+
+
+<p style="font-size:0.78rem"><a href="/ai-academy/event-registration-automation-stripe-make-mailerlite/" target="_blank" rel="noopener">Automate Event Registration with Stripe, Make.com and MailerLite</a></p>
+
+
+
+<p style="font-size:0.78rem"><a href="/ai-for-scientists-compliant-ethical-powerful/" target="_blank" rel="noopener">AI for Scientists: Compliant, Ethical, Powerful</a></p>
+</div>
+</div>
+</div>
+
+
+
+
+
+		
+		
+			</div><!-- /article-body -->
+</div>
+
+	<div class="t-single-related-posts-container"><div class="t-related-posts-title-section"> <h2 class="t-related-posts-title"> Related Posts </h2> </div><div class="t-related-posts-wrapper">						<article class="t-related-post post has-post-thumbnail hentry">
+							<div class="t-related-posts-inner-section">
+								<div class="t-related-post-content">
+									<div class="t-related-post-featured-section post-has-thumb"><div class="post-thumb-img-content post-thumb"><a aria-label="Read more about ERC Consolidator Grant 2027: Everything Mid-Career Researchers Need to Know" href="/services/grants-fundraising/erc-consolidator-grant-2027/"><img width="1000" height="625" src="/images/2026/04/erc-consolidator-grant-guide-mid-career-researchers.webp" class="w-post-image" alt="ERC Consolidator Grant 2026 – guide for mid-career researchers" itemprop="" decoding="async" fetchpriority="high" srcset="/images/2026/04/erc-consolidator-grant-guide-mid-career-researchers-480w.webp 480w, /images/2026/04/erc-consolidator-grant-guide-mid-career-researchers-800w.webp 800w, /images/2026/04/erc-consolidator-grant-guide-mid-career-researchers-1200w.webp 1200w, /images/2026/04/erc-consolidator-grant-guide-mid-career-researchers-1600w.webp 1600w, /images/2026/04/erc-consolidator-grant-guide-mid-career-researchers.webp 1900w" sizes="(max-width: 1000px) 100vw, 1000px" /></a> </div></div>														<header class="entry-header related-entry-header">
+																	<h3 class="t-related-post-title entry-title">
+				<a href="/services/grants-fundraising/erc-consolidator-grant-2027/" target="_self" rel="bookmark noopener noreferrer">ERC Consolidator Grant 2027: Everything Mid-Career Researchers Need to Know</a>
+			</h3>
+		<div class="entry-meta"><span class="cat-links"><a href="/category/news/blog-perspectives/" rel="category tag">Blog</a>, <a href="/category/services/grants-fundraising/" rel="category tag">Grants &amp; Fundraising</a>, <a href="/category/news/" rel="category tag">News</a></span> | <span class="posted-on"><span class="published" itemprop="datePublished"> April 6, 2026 </span></span></div>														</header>
+																						<div class="entry-content clear">
+																			</div>
+								</div>
+							</div>
+						</article>
+											<article class="t-related-post post has-post-thumbnail hentry">
+							<div class="t-related-posts-inner-section">
+								<div class="t-related-post-content">
+									<div class="t-related-post-featured-section post-has-thumb"><div class="post-thumb-img-content post-thumb"><a aria-label="Read more about ERC Advanced Grant 2027: Everything Scientists Need to Know" href="/services/grants-fundraising/erc-advanced-grant-2027-everything-scientists-need-to-know/"><img width="1000" height="625" src="/images/2026/03/erc-advanced-grant-guide-established-research-leaders.webp" class="w-post-image" alt="ERC Advanced Grant 2027 – guide for established research leaders" itemprop="" decoding="async" srcset="/images/2026/03/erc-advanced-grant-guide-established-research-leaders-480w.webp 480w, /images/2026/03/erc-advanced-grant-guide-established-research-leaders-800w.webp 800w, /images/2026/03/erc-advanced-grant-guide-established-research-leaders-1200w.webp 1200w, /images/2026/03/erc-advanced-grant-guide-established-research-leaders.webp 1600w" sizes="(max-width: 1000px) 100vw, 1000px" /></a> </div></div>														<header class="entry-header related-entry-header">
+																	<h3 class="t-related-post-title entry-title">
+				<a href="/services/grants-fundraising/erc-advanced-grant-2027-everything-scientists-need-to-know/" target="_self" rel="bookmark noopener noreferrer">ERC Advanced Grant 2027: Everything Scientists Need to Know</a>
+			</h3>
+		<div class="entry-meta"><span class="cat-links"><a href="/category/news/blog-perspectives/" rel="category tag">Blog</a>, <a href="/category/services/grants-fundraising/" rel="category tag">Grants &amp; Fundraising</a>, <a href="/category/news/" rel="category tag">News</a>, <a href="/category/services/" rel="category tag">Services</a></span> | <span class="posted-on"><span class="published" itemprop="datePublished"> September 10, 2026 </span></span></div>														</header>
+																						<div class="entry-content clear">
+																			</div>
+								</div>
+							</div>
+						</article>
+											<article class="t-related-post post has-post-thumbnail hentry">
+							<div class="t-related-posts-inner-section">
+								<div class="t-related-post-content">
+									<div class="t-related-post-featured-section post-has-thumb"><div class="post-thumb-img-content post-thumb"><a aria-label="Read more about 11 ERC Starting Grant Winners: Under the Microscope Podcast Guests" href="/news/erc-starting-grant-winners-under-the-microscope-podcast/"><img width="1000" height="525" src="/images/2026/08/erc-starting-grantees.webp" class="w-post-image" alt="11 ERC Starting Grant Winners: Under the Microscope Podcast Guests" itemprop="" decoding="async" srcset="/images/2026/08/erc-starting-grantees-480w.webp 480w, /images/2026/08/erc-starting-grantees-800w.webp 800w, /images/2026/08/erc-starting-grantees.webp 1200w" sizes="(max-width: 1000px) 100vw, 1000px" /></a> </div></div>														<header class="entry-header related-entry-header">
+																	<h3 class="t-related-post-title entry-title">
+				<a href="/news/erc-starting-grant-winners-under-the-microscope-podcast/" target="_self" rel="bookmark noopener noreferrer">11 ERC Starting Grant Winners: Under the Microscope Podcast Guests</a>
+			</h3>
+		<div class="entry-meta"><span class="cat-links"><a href="/category/services/grants-fundraising/" rel="category tag">Grants &amp; Fundraising</a>, <a href="/category/news/" rel="category tag">News</a>, <a href="/category/services/" rel="category tag">Services</a></span> | <span class="posted-on"><span class="published" itemprop="datePublished"> August 14, 2026 </span></span></div>														</header>
+																						<div class="entry-content clear">
+																			</div>
+								</div>
+							</div>
+						</article>
+					</div> </div>
+</article>
+
+<nav class="post-navigation" aria-label="Posts">
+				<div class="nav-links"><div class="nav-previous"><a title="Villum Investigator 2026: Grant Quick Reference" href="/services/grants-fundraising/villum-investigator-2026/" rel="prev"><span class="t-left-arrow" aria-hidden="true">&larr;</span> Previous Post</a></div><div class="nav-next"><a title="16 European Research Funding Calls Open in 2026" href="/services/grants-fundraising/european-research-funding-calls-2026/" rel="next">Next Post <span class="t-right-arrow" aria-hidden="true">&rarr;</span></a></div></div>
+		</nav>			</main>
+			
+		
+	</div>
+
+
+	</div> 
+	</div>

@@ -1,0 +1,16 @@
+/* ERC grants layout: main text left (70%), sidebar right (30%), stacked on small screens. */
+.erc-columns{box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:normal;gap:24px}
+.erc-main,.erc-sidebar{box-sizing:border-box;flex:0 1 100%;min-width:0;overflow-wrap:break-word}
+:root :where(.erc-main,.erc-sidebar) > *{margin-block-start:24px;margin-block-end:0}
+:root :where(.erc-main,.erc-sidebar) > :first-child{margin-block-start:0}
+:root :where(.erc-main,.erc-sidebar) > :last-child{margin-block-end:0}
+@media (max-width:544px){.erc-main{margin-bottom:20px}}
+@media (min-width:782px){
+.erc-columns{flex-wrap:nowrap}
+.erc-main{flex-basis:70%}
+.erc-sidebar{flex-basis:30%}
+.erc-no-sidebar .erc-main{flex-basis:100%}
+/* Sticky: short sidebars stay near the top; ones taller than the screen scroll until their last box is in view, then stay.
+   --sidebar-height is set by the small script in layouts/_default/erc-grants.html. */
+.erc-sidebar{position:sticky;top:min(2rem,calc(100vh - var(--sidebar-height,0px) - 2rem));align-self:flex-start}
+}

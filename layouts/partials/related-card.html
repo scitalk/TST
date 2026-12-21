@@ -1,0 +1,22 @@
+{{- $r := .p -}}
+{{- /* Image alt text as on the archive card; smaller image versions (-480w, -800w ...) when they exist. */ -}}
+{{- $alt := $r.Title }}{{ $dim := false }}{{ $set := slice -}}
+{{- with $r.Params.card }}{{ with findRESubmatch `<img[^>]* alt="([^"]+)"` . 1 }}{{ $alt = index (index . 0) 1 | htmlUnescape }}{{ end }}{{ end -}}
+{{- with $r.Params.featured_image }}{{ $f := printf "static%s" . }}{{ if fileExists $f }}
+{{- $dim = imageConfig $f }}{{ $stem := strings.TrimSuffix (path.Ext .) . -}}
+{{- range slice 480 800 1200 1600 }}{{ $v := printf "%s-%dw%s" $stem . (path.Ext $f) }}{{ if fileExists (printf "static%s" $v) }}{{ $set = $set | append (printf "%s %dw" $v .) }}{{ end }}{{ end -}}
+{{- if $set }}{{ $set = $set | append (printf "%s %dw" . $dim.Width) }}{{ end -}}
+{{- end }}{{ end -}}
+<article class="t-related-post post{{ with $r.Params.featured_image }} has-post-thumbnail{{ end }} hentry">
+				<div class="t-related-posts-inner-section">
+					<div class="t-related-post-content">
+						<div class="t-related-post-featured-section{{ with $r.Params.featured_image }} post-has-thumb{{ else }} t-no-thumb{{ end }}">{{ with $r.Params.featured_image }}<div class="post-thumb-img-content post-thumb"><a aria-label="Read more about {{ $r.Title }}" href="{{ $r.RelPermalink }}"><img src="{{ . }}"{{ with $dim }} width="{{ .Width }}" height="{{ .Height }}"{{ end }}{{ with $set }} srcset="{{ delimit . ", " | safeHTMLAttr }}" sizes="(max-width: 1000px) 100vw, 1000px"{{ end }} class="w-post-image" alt="{{ $alt }}" itemprop="" decoding="async"{{ if eq $.i 0 }} fetchpriority="high"{{ else if ge $.i 2 }} loading="lazy"{{ end }} /></a> </div>{{ end }}</div>						<header class="entry-header related-entry-header">
+							<h3 class="t-related-post-title entry-title">
+								<a href="{{ $r.RelPermalink }}" target="_self" rel="bookmark noopener noreferrer">{{ $r.Title }}</a>
+							</h3>
+							<div class="entry-meta">{{ partial "cat-links.html" $r }}<span class="posted-on"><span class="published" itemprop="datePublished"> {{ $r.Date.Format site.Params.dateFormat }} </span></span></div>						</header>
+						<div class="entry-content clear">
+						</div>
+					</div>
+				</div>
+			</article>

@@ -1,0 +1,59 @@
+{{- /* RSS feed: latest 10 posts. The article text ends at the "/article-body" comment in each post; keep that comment. Context: dict page, posts, title. */ -}}
+{{- $cd := "<![CDATA[" | safeHTML -}}
+{{- $posts := first 10 .posts -}}
+{{- $self := .page.Permalink -}}
+{{- $last := "" }}{{ range $posts }}{{ if gt (.Lastmod.UTC.Format "2006-01-02T15:04:05") $last }}{{ $last = .Lastmod.UTC.Format "2006-01-02T15:04:05" }}{{ end }}{{ end -}}
+{{ `<?xml version="1.0" encoding="UTF-8"?>` | safeHTML }}<rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	>
+
+<channel>
+	<title>{{ .title }}</title>
+	<atom:link href="{{ $self }}feed/" rel="self" type="application/rss+xml" />
+	<link>{{ $self }}</link>
+	<description>Professional Scientific Communication</description>
+	<lastBuildDate>{{ with $last }}{{ (time .).Format "Mon, 02 Jan 2006 15:04:05 +0000" | safeHTML }}{{ end }}</lastBuildDate>
+	<language>en-US</language>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+
+<image>
+	<url>{{ absURL "/images/2025/06/science-talk-logo-circle-site-icon.webp" }}</url>
+	<title>{{ .title }}</title>
+	<link>{{ $self }}</link>
+	<width>32</width>
+	<height>32</height>
+</image> 
+{{- range $posts }}
+{{- $content := "" }}{{ with findRESubmatch `(?s)<div class="entry-content clear"[^>]*>(.*?)</div><!-- /article-body -->` (string .Content) 1 }}{{ $content = index (index . 0) 1 }}{{ end -}}
+{{- /* New posts have no stored page HTML: their whole body is the article text. */ -}}
+{{- if not .Params.baked }}{{ $content = string .Content }}{{ end -}}
+{{- $content = replaceRE `(href|src)="/` (printf `$1="%s` site.BaseURL) $content }}
+	<item>
+		<title>{{ .Title }}</title>
+		<link>{{ .Permalink }}</link>
+		
+		<dc:creator>{{ $cd }}{{ .Params.rss_creator | default site.Params.rssCreator | safeHTML }}]]></dc:creator>
+		<pubDate>{{ .Date.UTC.Format "Mon, 02 Jan 2006 15:04:05 +0000" | safeHTML }}</pubDate>
+{{- range sort (apply (.GetTerms "category") "partial" "xml/title.html" ".") }}
+				<category>{{ $cd }}{{ . | safeHTML }}]]></category>
+{{- end }}
+		<guid isPermaLink="false">{{ site.BaseURL }}?p={{ .Params.legacy_id }}</guid>
+
+					<description>{{ $cd }}{{ with .Params.rss_excerpt }}{{ . | safeHTML }}{{ else }}<p>{{ $content | plainify | htmlUnescape | truncate 300 | safeHTML }}</p>
+<p>The post <a href="{{ .Permalink }}">{{ .Title }}</a> appeared first on <a href="{{ strings.TrimSuffix "/" site.BaseURL }}">The Science Talk</a>.</p>
+{{ end }}]]></description>
+{{- with $content }}
+										<content:encoded>{{ $cd }}{{ . | safeHTML }}]]></content:encoded>
+{{- end }}
+		</item>
+{{- end }}
+	</channel>
+</rss>

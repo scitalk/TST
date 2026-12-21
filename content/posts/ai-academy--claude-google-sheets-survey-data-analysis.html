@@ -1,0 +1,319 @@
+---
+title: "How to Use Claude to Analyse Survey Data in Google Sheets"
+date: "2026-04-14T15:22:12+00:00"
+lastmod: "2026-08-26T11:40:37+00:00"
+url: "/ai-academy/claude-google-sheets-survey-data-analysis/"
+legacy_id: 17827
+entry: "post"
+category: ["ai-academy", "ai-integration-use-cases"]
+author: ["thesciencetalk"]
+css: ["layout-2", "blocks-12"]
+seo: 
+  - "title": "How to Use Claude to Analyse Survey Data in Google Sheets | The Science Talk"
+  - "link": 
+      "rel": "canonical"
+      "href": "https://thesciencetalk.com/ai-academy/claude-google-sheets-survey-data-analysis/"
+  - "meta": 
+      "property": "og:locale"
+      "content": "en_US"
+  - "meta": 
+      "property": "og:type"
+      "content": "article"
+  - "meta": 
+      "property": "og:title"
+      "content": "How to Use Claude to Analyse Survey Data in Google Sheets"
+  - "meta": 
+      "property": "og:description"
+      "content": "Claude can analyse survey data directly in Google Sheets using natural language, no formulas required. Here's how to set it up and what it can do."
+  - "meta": 
+      "property": "og:url"
+      "content": "https://thesciencetalk.com/ai-academy/claude-google-sheets-survey-data-analysis/"
+  - "meta": 
+      "property": "og:site_name"
+      "content": "The Science Talk"
+  - "meta": 
+      "property": "article:published_time"
+      "content": "2026-04-14T15:22:12+00:00"
+  - "meta": 
+      "property": "article:modified_time"
+      "content": "2026-08-26T11:40:37+00:00"
+  - "meta": 
+      "name": "author"
+      "content": "Pranoti Kshirsagar"
+  - "meta": 
+      "name": "twitter:label1"
+      "content": "Written by"
+  - "meta": 
+      "name": "twitter:data1"
+      "content": "Pranoti Kshirsagar"
+  - "meta": 
+      "name": "twitter:label2"
+      "content": "Est. reading time"
+  - "meta": 
+      "name": "twitter:data2"
+      "content": "3 minutes"
+  - "schema": "{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"Article\",\"@id\":\"https:\\/\\/thesciencetalk.com\\/ai-academy\\/claude-google-sheets-survey-data-analysis\\/#article\",\"isPartOf\":{\"@id\":\"https:\\/\\/thesciencetalk.com\\/ai-academy\\/claude-google-sheets-survey-data-analysis\\/\"},\"author\":{\"name\":\"Pranoti Kshirsagar\",\"@id\":\"https:\\/\\/thesciencetalk.com\\/#\\/schema\\/person\\/cc676c81489cdca70938e9f703ea96bb\"},\"headline\":\"How to Use Claude to Analyse Survey Data in Google Sheets\",\"datePublished\":\"2026-04-14T15:22:12+00:00\",\"dateModified\":\"2026-08-26T11:40:37+00:00\",\"mainEntityOfPage\":{\"@id\":\"https:\\/\\/thesciencetalk.com\\/ai-academy\\/claude-google-sheets-survey-data-analysis\\/\"},\"wordCount\":625,\"publisher\":{\"@id\":\"https:\\/\\/thesciencetalk.com\\/#organization\"},\"articleSection\":[\"AI Academy\",\"AI Integration Use Cases\"],\"inLanguage\":\"en-US\"},{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/thesciencetalk.com\\/ai-academy\\/claude-google-sheets-survey-data-analysis\\/\",\"url\":\"https:\\/\\/thesciencetalk.com\\/ai-academy\\/claude-google-sheets-survey-data-analysis\\/\",\"name\":\"How to Use Claude to Analyse Survey Data in Google Sheets | The Science Talk\",\"isPartOf\":{\"@id\":\"https:\\/\\/thesciencetalk.com\\/#website\"},\"datePublished\":\"2026-04-14T15:22:12+00:00\",\"dateModified\":\"2026-08-26T11:40:37+00:00\",\"breadcrumb\":{\"@id\":\"https:\\/\\/thesciencetalk.com\\/ai-academy\\/claude-google-sheets-survey-data-analysis\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/thesciencetalk.com\\/ai-academy\\/claude-google-sheets-survey-data-analysis\\/\"]}]},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/thesciencetalk.com\\/ai-academy\\/claude-google-sheets-survey-data-analysis\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"The Science Talk\",\"item\":\"https:\\/\\/thesciencetalk.com\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"How to Use Claude to Analyse Survey Data in Google Sheets\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/thesciencetalk.com\\/#website\",\"url\":\"https:\\/\\/thesciencetalk.com\\/\",\"name\":\"The Science Talk\",\"description\":\"Professional Scientific Communication\",\"publisher\":{\"@id\":\"https:\\/\\/thesciencetalk.com\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/thesciencetalk.com\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/thesciencetalk.com\\/#organization\",\"name\":\"The Science Talk\",\"url\":\"https:\\/\\/thesciencetalk.com\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/thesciencetalk.com\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/thesciencetalk.com\\/images\\/2024\\/05\\/science-talk-logo-high-resolution-2.webp\",\"contentUrl\":\"https:\\/\\/thesciencetalk.com\\/images\\/2024\\/05\\/science-talk-logo-high-resolution-2.webp\",\"width\":1498,\"height\":1498,\"caption\":\"The Science Talk\"},\"image\":{\"@id\":\"https:\\/\\/thesciencetalk.com\\/#\\/schema\\/logo\\/image\\/\"},\"sameAs\":[\"https:\\/\\/www.instagram.com\\/thescience_talk\\/\",\"https:\\/\\/www.tiktok.com\\/@the_sciencetalk\",\"https:\\/\\/bsky.app\\/profile\\/thesciencetalk.bsky.social\",\"https:\\/\\/www.linkedin.com\\/company\\/the-science-talk\\/?viewAsMember=true\",\"https:\\/\\/www.youtube.com\\/channel\\/UCDtRE-aG-90H6FalLYaAiaQ\"],\"description\":\"We help scientists and innovation-driven companies turn complex ideas into content that connects. Podcast. Strategy. Branding. Done right, and done for you.\",\"email\":\"contact@thesciencetalk.com\",\"legalName\":\"The Science Talk\",\"foundingDate\":\"2018-01-16\",\"vatID\":\"DE359834762\",\"numberOfEmployees\":{\"@type\":\"QuantitativeValue\",\"minValue\":\"1\",\"maxValue\":\"10\"},\"publishingPrinciples\":\"https:\\/\\/thesciencetalk.com\\/about-the-science-talk\\/\",\"ownershipFundingInfo\":\"https:\\/\\/thesciencetalk.com\\/about-the-science-talk\\/\",\"actionableFeedbackPolicy\":\"https:\\/\\/thesciencetalk.com\\/contact-us\\/\"},{\"@type\":\"Person\",\"@id\":\"https:\\/\\/thesciencetalk.com\\/#\\/schema\\/person\\/cc676c81489cdca70938e9f703ea96bb\",\"name\":\"Pranoti Kshirsagar\",\"image\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/7ff854a01016a37066a51a7457967799e3cfb68f469808229df5cfabd999ddf5?s=96&d=mm&r=g\",\"url\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/7ff854a01016a37066a51a7457967799e3cfb68f469808229df5cfabd999ddf5?s=96&d=mm&r=g\",\"contentUrl\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/7ff854a01016a37066a51a7457967799e3cfb68f469808229df5cfabd999ddf5?s=96&d=mm&r=g\",\"caption\":\"Pranoti Kshirsagar\"},\"description\":\"Dr. Pranoti Kshirsagar is an AI integration and science communication consultant, and the founder of The Science Talk. PhD in Applied Physics (University of Tübingen), Mini-MBA in Marketing. Official EIC partner. Based in Mannheim, Germany.\",\"sameAs\":[\"https:\\/\\/pranoti.thesciencetalk.com\\/about\\/\"],\"url\":\"https:\\/\\/thesciencetalk.com\\/author\\/thesciencetalk\\/\"}]}"
+page_type: "Blog"
+body_class: "single single-post embed-responsive m-menu-primary t-desktop t-plain-container t-no-sidebar t-single-post t-hfb-header"
+card: "<article\nclass=\"post hentry t-grid-common-col t-full-width t-article-post remove-featured-img-padding\" itemtype=\"https://schema.org/CreativeWork\" itemscope=\"itemscope\">\n\t\t<div class=\"t-no-thumb blog-layout-4 t-article-inner\">\n\t<div class=\"post-content t-grid-common-col\" >\n\t\t<div class=\"t-blog-featured-section post-thumb\"></div><h2 class=\"entry-title\" itemprop=\"headline\"><a href=\"/ai-academy/claude-google-sheets-survey-data-analysis/\" rel=\"bookmark\">How to Use Claude to Analyse Survey Data in Google Sheets</a></h2>\t\t<header class=\"entry-header t-blog-meta-container\">\n\t\t\t<div class=\"entry-meta\"><span class=\"cat-links\"><a href=\"/category/ai-academy/\" rel=\"category tag\">AI Academy</a>, <a href=\"/category/news/ai-integration-use-cases/\" rel=\"category tag\">AI Integration Use Cases</a></span> | <span class=\"posted-on\"><span class=\"published\" itemprop=\"datePublished\"> April 14, 2026 </span></span></div>\t\t</header>\n\t\t<p class=\"read-more\"> <a href=\"/ai-academy/claude-google-sheets-survey-data-analysis/\"> <span class=\"screen-reader-text\">How to Use Claude to Analyse Survey Data in Google Sheets</span> Read More »</a></p>\t\t<div class=\"entry-content clear\"\n\t\titemprop=\"text\"\t\t>\n\t\t\t\t\t</div>\n\t</div>\n</div> \n\t</article>"
+baked: true
+sitemap_live: 
+  "lastmod": "2026-08-26T11:40:37+00:00"
+  "images": []
+---
+<div id="content" class="site-content">
+		<div class="t-container">
+		
+
+	<div id="primary" class="content-area primary">
+
+		
+					<main id="main" class="site-main">
+				
+
+<article
+class="post hentry t-article-single" itemtype="https://schema.org/CreativeWork" itemscope="itemscope">
+
+		<div class="t-breadcrumbs-wrapper">
+		<div class="t-breadcrumbs-inner">
+			<div id="t-breadcrumbs-seo" ><span><span><a href="/">The Science Talk</a></span> ≫ <span class="breadcrumb_last" aria-current="page">How to Use Claude to Analyse Survey Data in Google Sheets</span></span></div>		</div>
+	</div>
+	
+	
+<div class="t-no-thumb">
+
+	
+	
+		<header class="entry-header t-no-thumbnail">
+
+			
+			<h1 class="entry-title" itemprop="headline">How to Use Claude to Analyse Survey Data in Google Sheets</h1><div class="entry-meta">By <span class="author" itemtype="https://schema.org/Person" itemscope="itemscope" itemprop="author">			<a title="View all posts by Pranoti Kshirsagar"
+				href="/author/thesciencetalk/" rel="author"
+				class="url fn n" itemprop="url"				>
+				<span itemprop="name"				>
+				Pranoti Kshirsagar			</span>
+			</a>
+		</span>
+
+		 / <span class="posted-on"><span class="published" itemprop="datePublished"> April 14, 2026 </span></span></div>
+			
+		</header>
+
+	
+	
+	<div class="entry-content clear"
+	data-t-blocks-layout="true" itemprop="text"	>
+
+		
+		
+<div class="b-columns lay-core-columns-is-layout-b6403066 is-layout-flex lay-core-columns-is-layout-7387b849 b-columns-is-layout-flex">
+<div class="b-column is-layout-flow" style="flex-basis:70%">
+<p>Exported datasets from funding databases like the ERC Datahub land in spreadsheets and that is usually where structured analysis stops. Sorting, filtering, and pivot tables answer narrow questions but rarely surface the patterns that matter for institutional strategy. Connecting Claude Desktop to Google Sheets via MCP changes that: once the connection is live, you can interrogate the same data using plain language and get analysis that goes well beyond what formulas can produce. <strong>This post documents a practical workflow for analysing ERC-exported data directly inside Claude, without leaving your spreadsheet environment.</strong></p>
+
+
+
+<p>This post documents the approach using a Google Sheets dataset exported from the ERC Datahub. The same workflow applies to any structured funding or survey dataset loaded into Sheets.</p>
+
+
+
+<h2 class="b-heading" id="h-what-you-need-before-you-start">What you need before you start</h2>
+
+
+
+<ul class="b-list">
+<li><strong>Claude Desktop</strong> — latest version, macOS or Windows</li>
+
+
+
+<li><strong>Google Sheets MCP server</strong> — installed and authenticated</li>
+
+
+
+<li><strong>A structured dataset in Google Sheets</strong> — exported from ERC Datahub, a survey tool, or any tabular source</li>
+</ul>
+
+
+
+<div style="border-left:3px solid #FF5757;background:#f9f7f4;border-radius:0 8px 8px 0;padding:1.25rem 1.5rem;margin:2rem 0">
+  <p style="margin:0 0 0.75rem;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#FF5757">Get the step by step guide</p>
+  <p style="margin:0 0 0.5rem;font-size:0.9rem;color:#1d2c49;line-height:1.6;display:flex;align-items:flex-start;gap:0.5rem"><span style="color:#FF5757;font-weight:700;flex-shrink:0">✓</span> Read, write and update any Google Sheet directly from Claude</p>
+  <p style="margin:0 0 0.5rem;font-size:0.9rem;color:#1d2c49;line-height:1.6;display:flex;align-items:flex-start;gap:0.5rem"><span style="color:#FF5757;font-weight:700;flex-shrink:0">✓</span> No more CSV exports or manual data entry</p>
+  <p style="margin:0 0 1.1rem;font-size:0.9rem;color:#1d2c49;line-height:1.6;display:flex;align-items:flex-start;gap:0.5rem"><span style="color:#FF5757;font-weight:700;flex-shrink:0">✓</span> High functioning MCP set up in under 30 minutes</p>
+  <a href="https://buy.stripe.com/9B614n7699puePn0jm8Ra0o" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#FF5757;color:#ffffff;padding:0.65rem 1.25rem;border-radius:6px;font-weight:700;font-size:0.9rem;text-decoration:none">Get the guide — €12 →</a>
+  <p style="margin:0.6rem 0 0;font-size:0.78rem;color:#888">9 pages  ·  Instant PDF delivery</p>
+</div>
+
+
+
+<h2 class="b-heading" id="h-the-challenge-with-spreadsheet-based-grant-data">The challenge with spreadsheet-based grant data</h2>
+
+
+
+<p>The ERC Datahub lets you filter funded projects by grant type, country, panel, year, and domain and export the results as a spreadsheet. That export is genuinely useful raw material. The problem is what happens next: most analysis workflows default to manual filtering, pivot tables, or copy-pasting subsets into separate tabs. Each of these approaches answers one question at a time and requires you to know in advance what you are looking for.</p>
+
+
+
+<p>Claude connected via MCP reads the live spreadsheet and reasons across the full dataset in a single prompt. You can ask layered questions, request cross-tabulations, and follow threads without restructuring the sheet.</p>
+
+
+
+<h2 class="b-heading" id="h-step-by-step-analysing-erc-data-in-claude">Step-by-step: Analysing ERC data in Claude</h2>
+
+
+
+<pre class="b-code"><code>Read the spreadsheet called ERC_Funded_Projects_2024. The main sheet is called Projects and includes these columns: Project Acronym, Grant Type, PI Country, Panel, Call Year, Funded Amount EUR, Host Institution. Confirm you can see the data before we begin.</code></pre>
+
+
+
+<pre class="b-code"><code>Summarise the distribution of funded projects by grant type and PI country. Identify the top 5 countries by total funded amount across all grant types. Then flag any countries where StG success is high but AdG numbers are low - this may indicate an emerging research base worth noting.</code></pre>
+
+
+
+<pre class="b-code"><code>Now filter for Life Sciences panels only. Of those, which host institutions appear more than 3 times? And for those institutions, what is the average funded amount per project?</code></pre>
+
+
+
+<pre class="b-code"><code>Based on everything you have analysed, write a 3-paragraph executive summary of the ERC funding landscape for Life Sciences, suitable for presenting to a research strategy committee. Highlight the top patterns and any emerging trends worth tracking.</code></pre>
+
+
+
+<h2 class="b-heading" id="h-the-result">The result</h2>
+
+
+
+<p>A single exported spreadsheet from the ERC Datahub, combined with Claude connected via MCP, gives research service teams a practical way to run exploratory grant landscape analysis without additional software or specialist data skills. The same approach scales to any structured dataset — funding programme exports, post-event survey results, or institutional data extracts — wherever the data lives in Google Sheets.</p>
+
+
+
+<p>For a step-by-step walkthrough of the Google Sheets MCP setup, see the <a href="https://pranoti.thesciencetalk.com/ai-guides/connect-claude-desktop-google-sheets-mcp-guide/" target="_blank" rel="noopener">full setup guide on Pranoti’s site</a>. For a deeper look at how this integration works with real ERC grant data at scale, see the <a href="https://pranoti.thesciencetalk.com/case-studies/erc-grant-data-analysis-dashboards/" target="_blank" rel="noopener">ERC grant data analysis case study</a>.</p>
+
+
+
+<p>If you&#8217;re choosing how to wire Claude to Google Sheets in the first place, the <a href="https://pranoti.thesciencetalk.com/perspectives/google-sheets-claude-integration-comparison-2026/" target="_blank" rel="noopener">comparison of the native connector vs MCP on Pranoti.thesciencetalk.com</a> walks through the trade-offs. For the latest behavioural change introduced by the Google Drive update, see the <a href="https://pranoti.thesciencetalk.com/perspectives/google-drive-sheets-claude-update-2026/" target="_blank" rel="noopener">strategic analysis on the Google Drive update on Pranoti.thesciencetalk.com</a>.</p>
+
+
+
+<div style="border-left:3px solid #FF5757;background:#f9f7f4;border-radius:0 8px 8px 0;padding:1.25rem 1.5rem;margin:2rem 0 0">
+  <p style="margin:0 0 0.4rem;font-size:0.95rem;font-weight:700;color:#1d2c49">Ready to set this up?</p>
+  <p style="margin:0 0 0.85rem;font-size:0.9rem;color:#444;line-height:1.6">The complete guide gives you everything in one place — copy-paste config, full OAuth walkthrough, and all 7 troubleshooting fixes. Set up in 30 minutes.</p>
+  <p style="margin:0 0 1rem;font-size:0.82rem;color:#666">9 pages  ·  Instant PDF delivery  ·  €12</p>
+  <a href="https://buy.stripe.com/9B614n7699puePn0jm8Ra0o" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#FF5757;color:#ffffff;padding:0.65rem 1.25rem;border-radius:6px;font-weight:700;font-size:0.9rem;text-decoration:none">Get the guide — €12 →</a>
+</div>
+</div>
+
+
+
+<div class="b-column is-layout-flow" style="flex-basis:30%">
+<div class="b-group has-background is-layout-flow" style="border-top-color:#EADBC4;border-top-width:3px;background-color:#f9f7f4;padding-top:1.25rem;padding-right:1.25rem;padding-bottom:1.25rem;padding-left:1.25rem">
+<h3 class="b-heading has-text-color" id="h-you-might-be-interested-in" style="color:#888888;font-size:0.8rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase">You might be interested in</h3>
+
+
+
+<p style="padding-bottom:var(--p-spacing--40);font-size:0.75rem"><a href="/ai-academy/connect-claude-desktop-google-sheets-mcp-guide/" target="_blank" rel="noopener">How to Connect Claude Desktop to Google Sheets via MCP</a></p>
+
+
+
+<p style="padding-bottom:var(--p-spacing--40);font-size:0.75rem"><a href="/news/blog-perspectives/connect-wordpress-claude-desktop-mcp-guide/" target="_blank" rel="noopener">Connect WordPress to Claude Desktop via MCP</a></p>
+
+
+
+<p style="padding-bottom:var(--p-spacing--40);font-size:0.75rem"><a href="/news/ai-integration-european-research-institutes-2026/" target="_blank" rel="noopener">How Europe’s Leading Research Institutes Are Integrating AI</a></p>
+
+
+
+<p style="padding-bottom:var(--p-spacing--40);font-size:0.75rem"><a href="/proposal-writing-science-communication/" target="_blank" rel="noopener">Impact Strategy for Research Proposals</a></p>
+</div>
+
+
+
+<div class="b-group has-background is-layout-flow" style="border-top-color:#FF5757;border-top-width:3px;background-color:#f9f7f4;margin-top:1rem;padding-top:1.25rem;padding-right:1.25rem;padding-bottom:1.25rem;padding-left:1.25rem">
+<h3 class="b-heading" id="h-about-the-science-talk" style="font-size:0.85rem">About The Science Talk</h3>
+
+
+
+<p style="font-size:0.75rem">Science communication consultancy helping European researchers, deep-tech startups, and EIC-funded companies communicate their work with clarity and impact. <a href="/about-the-science-talk/" target="_blank" rel="noopener">Learn more →</a></p>
+</div>
+
+
+
+<div style="margin-top:1rem;background:linear-gradient(145deg,#1d2c49 0%,#2a3f6b 100%);border-radius:12px;padding:1.5rem;box-shadow:0 4px 20px rgba(29,44,73,0.18)">
+  <p style="margin:0 0 0.3rem 0;font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:rgba(255,255,255,0.5)">AI Integration Guide</p>
+  <p style="margin:0 0 1rem 0;font-size:1.05rem;font-weight:700;color:#ffffff;line-height:1.3">Claude Connected to Google Sheets via MCP</p>
+  <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:1rem;margin-bottom:1rem">
+    <p style="margin:0 0 0.5rem 0;font-size:0.82rem;color:rgba(255,255,255,0.9);line-height:1.55;display:flex;align-items:flex-start;gap:0.4rem"><span style="color:#FF5757;font-weight:700;flex-shrink:0">✓</span> Read, write and update any Sheet — using plain language</p>
+    <p style="margin:0 0 0.5rem 0;font-size:0.82rem;color:rgba(255,255,255,0.9);line-height:1.55;display:flex;align-items:flex-start;gap:0.4rem"><span style="color:#FF5757;font-weight:700;flex-shrink:0">✓</span> No CSV exports, no manual data entry</p>
+    <p style="margin:0 0 1rem 0;font-size:0.82rem;color:rgba(255,255,255,0.9);line-height:1.55;display:flex;align-items:flex-start;gap:0.4rem"><span style="color:#FF5757;font-weight:700;flex-shrink:0">✓</span> Fully connected in under 30 minutes</p>
+  </div>
+  <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:0.85rem;margin-bottom:1rem">
+    <p style="margin:0 0 0.35rem 0;font-size:0.78rem;color:rgba(255,255,255,0.55);line-height:1.5;display:flex;align-items:flex-start;gap:0.4rem"><span style="flex-shrink:0">→</span> Copy-paste config JSON</p>
+    <p style="margin:0 0 0.35rem 0;font-size:0.78rem;color:rgba(255,255,255,0.55);line-height:1.5;display:flex;align-items:flex-start;gap:0.4rem"><span style="flex-shrink:0">→</span> Full OAuth walkthrough</p>
+    <p style="margin:0 0 0.35rem 0;font-size:0.78rem;color:rgba(255,255,255,0.55);line-height:1.5;display:flex;align-items:flex-start;gap:0.4rem"><span style="flex-shrink:0">→</span> 7 troubleshooting fixes</p>
+    <p style="margin:0;font-size:0.78rem;color:rgba(255,255,255,0.55);line-height:1.5;display:flex;align-items:flex-start;gap:0.4rem"><span style="flex-shrink:0">→</span> Security checklist</p>
+  </div>
+  <a href="https://buy.stripe.com/9B614n7699puePn0jm8Ra0o" target="_blank" rel="noopener noreferrer" style="display:block;background:#FF5757;color:#ffffff;text-align:center;padding:0.8rem 1rem;border-radius:8px;font-weight:700;font-size:0.8rem;text-decoration:none;letter-spacing:0.01em">Get the guide — €12 →</a>
+  <p style="margin:0.75rem 0 0;font-size:0.72rem;color:rgba(255,255,255,0.4);text-align:center">9 pages  ·  Instant PDF delivery</p>
+</div>
+</div>
+</div>
+
+
+
+
+
+		
+		
+			</div><!-- /article-body -->
+</div>
+
+	<div class="t-single-related-posts-container"><div class="t-related-posts-title-section"> <h2 class="t-related-posts-title"> Related Posts </h2> </div><div class="t-related-posts-wrapper">						<article class="t-related-post post has-post-thumbnail hentry">
+							<div class="t-related-posts-inner-section">
+								<div class="t-related-post-content">
+									<div class="t-related-post-featured-section post-has-thumb"><div class="post-thumb-img-content post-thumb"><a aria-label="Read more about EU AI Act Article 50: Relevance for Scientists" href="/science-communication-strategy/eu-ai-act-article-50-scientists-linkedin-disclosure/"><img width="1000" height="525" src="/images/2026/08/eu-ai-act.webp" class="w-post-image" alt="EU AI Act Article 50: Relevance for Scientists" itemprop="" decoding="async" fetchpriority="high" srcset="/images/2026/08/eu-ai-act-480w.webp 480w, /images/2026/08/eu-ai-act-800w.webp 800w, /images/2026/08/eu-ai-act.webp 1200w" sizes="(max-width: 1000px) 100vw, 1000px" /></a> </div></div>														<header class="entry-header related-entry-header">
+																	<h3 class="t-related-post-title entry-title">
+				<a href="/science-communication-strategy/eu-ai-act-article-50-scientists-linkedin-disclosure/" target="_self" rel="bookmark noopener noreferrer">EU AI Act Article 50: Relevance for Scientists</a>
+			</h3>
+		<div class="entry-meta"><span class="cat-links"><a href="/category/ai-academy/" rel="category tag">AI Academy</a>, <a href="/category/news/" rel="category tag">News</a>, <a href="/category/science-communication-strategy/" rel="category tag">Scientific Communication Strategy</a></span> | <span class="posted-on"><span class="published" itemprop="datePublished"> August 4, 2026 </span></span></div>														</header>
+																						<div class="entry-content clear">
+																			</div>
+								</div>
+							</div>
+						</article>
+											<article class="t-related-post post hentry">
+							<div class="t-related-posts-inner-section">
+								<div class="t-related-post-content">
+									<div class="t-related-post-featured-section t-no-thumb"></div>														<header class="entry-header related-entry-header">
+																	<h3 class="t-related-post-title entry-title">
+				<a href="/news/era-living-guidelines-may-2026-what-changed-for-researchers/" target="_self" rel="bookmark noopener noreferrer">ERA Living Guidelines May 2026: What Changed for Researchers</a>
+			</h3>
+		<div class="entry-meta"><span class="cat-links"><a href="/category/ai-academy/" rel="category tag">AI Academy</a>, <a href="/category/news/blog-perspectives/" rel="category tag">Blog</a>, <a href="/category/news/" rel="category tag">News</a></span> | <span class="posted-on"><span class="published" itemprop="datePublished"> May 22, 2026 </span></span></div>														</header>
+																						<div class="entry-content clear">
+																			</div>
+								</div>
+							</div>
+						</article>
+											<article class="t-related-post post hentry">
+							<div class="t-related-posts-inner-section">
+								<div class="t-related-post-content">
+									<div class="t-related-post-featured-section t-no-thumb"></div>														<header class="entry-header related-entry-header">
+																	<h3 class="t-related-post-title entry-title">
+				<a href="/services/grants-fundraising/era-living-guidelines-generative-ai-research/" target="_self" rel="bookmark noopener noreferrer">AI Compliance for Researchers: ERA Living Guidelines</a>
+			</h3>
+		<div class="entry-meta"><span class="cat-links"><a href="/category/ai-academy/" rel="category tag">AI Academy</a>, <a href="/category/services/grants-fundraising/" rel="category tag">Grants &amp; Fundraising</a>, <a href="/category/news/" rel="category tag">News</a>, <a href="/category/services/" rel="category tag">Services</a></span> | <span class="posted-on"><span class="published" itemprop="datePublished"> May 18, 2026 </span></span></div>														</header>
+																						<div class="entry-content clear">
+																			</div>
+								</div>
+							</div>
+						</article>
+					</div> </div>
+</article>
+
+<nav class="post-navigation" aria-label="Posts">
+				<div class="nav-links"><div class="nav-previous"><a title="ERC Grants and Communication: What Changes at Every Career Stage" href="/news/erc-communication-strategy-starting-consolidator-advanced/" rel="prev"><span class="t-left-arrow" aria-hidden="true">&larr;</span> Previous Post</a></div><div class="nav-next"><a title="Claude Code Context Window Explained: How to Read the Live Breakdown" href="/ai-academy/claude-code-context-window-explained/" rel="next">Next Post <span class="t-right-arrow" aria-hidden="true">&rarr;</span></a></div></div>
+		</nav>			</main>
+			
+		
+	</div>
+
+
+	</div> 
+	</div>

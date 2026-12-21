@@ -1,0 +1,20 @@
+{{- /* Page shell. Pages carry page_type, body_class, css and robots in front matter; new posts use data/defaults.json. */ -}}
+{{- $d := .Params -}}
+{{- if eq .Kind "404" }}{{ $d = site.Data.page404 }}{{ else if not .Params.body_class }}{{ $d = merge site.Data.defaults .Params }}{{ end -}}
+{{- $pager := false -}}
+{{- if and (eq .Kind "term") (not .Params.archive_static) }}{{ $pager = .Paginate (partial "term-pages.html" .) }}{{ end -}}
+{{- with $pager }}{{ if gt .PageNumber 1 }}{{ with $d.paged_seo }}{{ with index . (string $pager.PageNumber) }}{{ $n := . }}{{ with $n.css }}{{ $d = merge $d (dict "css" .) }}{{ end }}{{ with $n.robots }}{{ $d = merge $d (dict "robots" .) }}{{ end }}{{ end }}{{ end }}{{ end }}{{ end -}}
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+{{ partial "head.html" (dict "page" . "d" $d "pager" $pager) }}
+</head>
+<body itemtype="https://schema.org/{{ $d.page_type }}" itemscope class="{{ $d.body_class }}">
+{{ partial "header.html" . }}
+{{- block "main" . }}{{ end }}
+{{ partial "footer.html" . }}
+{{ partial "back-to-top.html" . }}
+{{ partial "stripe-events.html" . }}
+<script type="speculationrules">{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*\\?(.+)"}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}}]},"eagerness":"conservative"}]}</script>
+</body>
+</html>

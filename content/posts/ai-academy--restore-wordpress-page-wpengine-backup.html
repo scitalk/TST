@@ -1,0 +1,440 @@
+---
+title: "How to Restore a Single WordPress Page from a WP Engine Backup (Without Restoring the Whole Site)"
+date: "2026-03-19T09:16:28+00:00"
+lastmod: "2026-04-06T08:57:24+00:00"
+url: "/ai-academy/restore-wordpress-page-wpengine-backup/"
+legacy_id: 17747
+entry: "post"
+category: ["ai-academy", "ai-integration-use-cases", "blog-perspectives", "news"]
+author: ["pranoti-kshirsagar"]
+css: ["layout-3", "blocks-32"]
+seo: 
+  - "title": "How to Restore a WordPress Page Using Claude AI + WP Engine Backup"
+  - "meta": 
+      "name": "description"
+      "content": "WordPress doesn't let you restore a single page from a full-site backup. Here's the exact workflow I used to extract one page from a WP Engine database dump and push it back via the REST API — without touching the rest of the site."
+  - "link": 
+      "rel": "canonical"
+      "href": "https://thesciencetalk.com/ai-academy/restore-wordpress-page-wpengine-backup/"
+  - "meta": 
+      "property": "og:locale"
+      "content": "en_US"
+  - "meta": 
+      "property": "og:type"
+      "content": "article"
+  - "meta": 
+      "property": "og:title"
+      "content": "How to Restore a Single WordPress Page from a WP Engine Backup (Without Restoring the Whole Site)"
+  - "meta": 
+      "property": "og:description"
+      "content": "WordPress doesn't let you restore a single page from a full-site backup. Here's the exact workflow I used to extract one page from a WP Engine database dump and push it back via the REST API — without touching the rest of the site."
+  - "meta": 
+      "property": "og:url"
+      "content": "https://thesciencetalk.com/ai-academy/restore-wordpress-page-wpengine-backup/"
+  - "meta": 
+      "property": "og:site_name"
+      "content": "The Science Talk"
+  - "meta": 
+      "property": "article:published_time"
+      "content": "2026-03-19T09:16:28+00:00"
+  - "meta": 
+      "property": "article:modified_time"
+      "content": "2026-04-06T08:57:24+00:00"
+  - "meta": 
+      "property": "og:image"
+      "content": "https://thesciencetalk.com/images/2026/03/engine-logo-guide-restoring-single-wordpress-page-engine.webp"
+  - "meta": 
+      "property": "og:image:width"
+      "content": "800"
+  - "meta": 
+      "property": "og:image:height"
+      "content": "500"
+  - "meta": 
+      "property": "og:image:type"
+      "content": "image/png"
+  - "meta": 
+      "name": "author"
+      "content": "Dr. Pranoti Kshirsagar"
+  - "meta": 
+      "name": "twitter:label1"
+      "content": "Written by"
+  - "meta": 
+      "name": "twitter:data1"
+      "content": "Dr. Pranoti Kshirsagar"
+  - "meta": 
+      "name": "twitter:label2"
+      "content": "Est. reading time"
+  - "meta": 
+      "name": "twitter:data2"
+      "content": "5 minutes"
+  - "schema": "{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"Article\",\"@id\":\"https:\\/\\/thesciencetalk.com\\/ai-academy\\/restore-wordpress-page-wpengine-backup\\/#article\",\"isPartOf\":{\"@id\":\"https:\\/\\/thesciencetalk.com\\/ai-academy\\/restore-wordpress-page-wpengine-backup\\/\"},\"author\":{\"name\":\"Dr. Pranoti Kshirsagar\",\"@id\":\"https:\\/\\/thesciencetalk.com\\/#\\/schema\\/person\\/7f2c7f375ed55075f0c5f114d070cc4a\"},\"headline\":\"How to Restore a Single WordPress Page from a WP Engine Backup (Without Restoring the Whole Site)\",\"datePublished\":\"2026-03-19T09:16:28+00:00\",\"dateModified\":\"2026-04-06T08:57:24+00:00\",\"mainEntityOfPage\":{\"@id\":\"https:\\/\\/thesciencetalk.com\\/ai-academy\\/restore-wordpress-page-wpengine-backup\\/\"},\"wordCount\":986,\"publisher\":{\"@id\":\"https:\\/\\/thesciencetalk.com\\/#organization\"},\"image\":{\"@id\":\"https:\\/\\/thesciencetalk.com\\/ai-academy\\/restore-wordpress-page-wpengine-backup\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/thesciencetalk.com\\/images\\/2026\\/03\\/engine-logo-guide-restoring-single-wordpress-page-engine.webp\",\"articleSection\":[\"AI Academy\",\"AI Integration Use Cases\",\"Blog\",\"News\"],\"inLanguage\":\"en-US\"},{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/thesciencetalk.com\\/ai-academy\\/restore-wordpress-page-wpengine-backup\\/\",\"url\":\"https:\\/\\/thesciencetalk.com\\/ai-academy\\/restore-wordpress-page-wpengine-backup\\/\",\"name\":\"How to Restore a WordPress Page Using Claude AI + WP Engine Backup\",\"isPartOf\":{\"@id\":\"https:\\/\\/thesciencetalk.com\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/thesciencetalk.com\\/ai-academy\\/restore-wordpress-page-wpengine-backup\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/thesciencetalk.com\\/ai-academy\\/restore-wordpress-page-wpengine-backup\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/thesciencetalk.com\\/images\\/2026\\/03\\/engine-logo-guide-restoring-single-wordpress-page-engine.webp\",\"datePublished\":\"2026-03-19T09:16:28+00:00\",\"dateModified\":\"2026-04-06T08:57:24+00:00\",\"description\":\"WordPress doesn't let you restore a single page from a full-site backup. Here's the exact workflow I used to extract one page from a WP Engine database dump and push it back via the REST API — without touching the rest of the site.\",\"breadcrumb\":{\"@id\":\"https:\\/\\/thesciencetalk.com\\/ai-academy\\/restore-wordpress-page-wpengine-backup\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/thesciencetalk.com\\/ai-academy\\/restore-wordpress-page-wpengine-backup\\/\"]}]},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/thesciencetalk.com\\/ai-academy\\/restore-wordpress-page-wpengine-backup\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"The Science Talk\",\"item\":\"https:\\/\\/thesciencetalk.com\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"How to Restore a Single WordPress Page from a WP Engine Backup (Without Restoring the Whole Site)\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/thesciencetalk.com\\/#website\",\"url\":\"https:\\/\\/thesciencetalk.com\\/\",\"name\":\"The Science Talk\",\"description\":\"Professional Scientific Communication\",\"publisher\":{\"@id\":\"https:\\/\\/thesciencetalk.com\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/thesciencetalk.com\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/thesciencetalk.com\\/#organization\",\"name\":\"The Science Talk\",\"url\":\"https:\\/\\/thesciencetalk.com\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/thesciencetalk.com\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/thesciencetalk.com\\/images\\/2024\\/05\\/science-talk-logo-high-resolution-2.webp\",\"contentUrl\":\"https:\\/\\/thesciencetalk.com\\/images\\/2024\\/05\\/science-talk-logo-high-resolution-2.webp\",\"width\":1498,\"height\":1498,\"caption\":\"The Science Talk\"},\"image\":{\"@id\":\"https:\\/\\/thesciencetalk.com\\/#\\/schema\\/logo\\/image\\/\"},\"sameAs\":[\"https:\\/\\/www.instagram.com\\/thescience_talk\\/\",\"https:\\/\\/www.tiktok.com\\/@the_sciencetalk\",\"https:\\/\\/bsky.app\\/profile\\/thesciencetalk.bsky.social\",\"https:\\/\\/www.linkedin.com\\/company\\/the-science-talk\\/?viewAsMember=true\",\"https:\\/\\/www.youtube.com\\/channel\\/UCDtRE-aG-90H6FalLYaAiaQ\"],\"description\":\"We help scientists and innovation-driven companies turn complex ideas into content that connects. Podcast. Strategy. Branding. Done right, and done for you.\",\"email\":\"contact@thesciencetalk.com\",\"legalName\":\"The Science Talk\",\"foundingDate\":\"2018-01-16\",\"vatID\":\"DE359834762\",\"numberOfEmployees\":{\"@type\":\"QuantitativeValue\",\"minValue\":\"1\",\"maxValue\":\"10\"},\"publishingPrinciples\":\"https:\\/\\/thesciencetalk.com\\/about-the-science-talk\\/\",\"ownershipFundingInfo\":\"https:\\/\\/thesciencetalk.com\\/about-the-science-talk\\/\",\"actionableFeedbackPolicy\":\"https:\\/\\/thesciencetalk.com\\/contact-us\\/\"},{\"@type\":\"Person\",\"@id\":\"https:\\/\\/thesciencetalk.com\\/#\\/schema\\/person\\/7f2c7f375ed55075f0c5f114d070cc4a\",\"name\":\"Dr. Pranoti Kshirsagar\",\"image\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/2408dd7f27eff38cb31dc0a9252e08663a9544b766f733d3376f1cf18afb3cb2?s=96&d=mm&r=g\",\"url\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/2408dd7f27eff38cb31dc0a9252e08663a9544b766f733d3376f1cf18afb3cb2?s=96&d=mm&r=g\",\"contentUrl\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/2408dd7f27eff38cb31dc0a9252e08663a9544b766f733d3376f1cf18afb3cb2?s=96&d=mm&r=g\",\"caption\":\"Dr. Pranoti Kshirsagar\"},\"sameAs\":[\"https:\\/\\/pranoti.thesciencetalk.com\\/about\\/\",\"https:\\/\\/www.linkedin.com\\/in\\/pranoti-kshirsagar\\/\"],\"honorificSuffix\":\"PhD\",\"award\":[\"IOP Award for Innovation Public Engagement and Science Communication\"],\"knowsAbout\":[\"AI automation\",\"AI integration\",\"grant proposal writing\",\"podcast productions\",\"European research and innovation funding\"],\"knowsLanguage\":[\"English\",\"Marathi\",\"Hindi\"],\"url\":\"https:\\/\\/thesciencetalk.com\\/author\\/pranoti-kshirsagar\\/\"}]}"
+page_type: "Blog"
+body_class: "single single-post embed-responsive m-menu-primary t-desktop t-plain-container t-no-sidebar t-single-post t-hfb-header"
+card: "<article\nclass=\"post has-post-thumbnail hentry t-grid-common-col t-full-width t-article-post remove-featured-img-padding\" itemtype=\"https://schema.org/CreativeWork\" itemscope=\"itemscope\">\n\t\t<div class=\"blog-layout-4 t-article-inner\">\n\t<div class=\"post-content t-grid-common-col\" >\n\t\t<div class=\"t-blog-featured-section post-thumb\"><div class=\"post-thumb-img-content post-thumb\"><a href=\"/ai-academy/restore-wordpress-page-wpengine-backup/\" aria-label=\"Read: How to Restore a Single WordPress Page from a WP Engine Backup (Without Restoring the Whole Site)\" ><img width=\"800\" height=\"500\" src=\"/images/2026/03/engine-logo-guide-restoring-single-wordpress-page-engine.webp\" class=\"w-post-image\" alt=\"WP Engine logo — guide to restoring a single WordPress page from a WP Engine backup\" itemprop=\"image\" decoding=\"async\" /></a></div></div><h2 class=\"entry-title\" itemprop=\"headline\"><a href=\"/ai-academy/restore-wordpress-page-wpengine-backup/\" rel=\"bookmark\">How to Restore a Single WordPress Page from a WP Engine Backup (Without Restoring the Whole Site)</a></h2>\t\t<header class=\"entry-header t-blog-meta-container\">\n\t\t\t<div class=\"entry-meta\"><span class=\"cat-links\"><a href=\"/category/ai-academy/\" rel=\"category tag\">AI Academy</a>, <a href=\"/category/news/ai-integration-use-cases/\" rel=\"category tag\">AI Integration Use Cases</a>, <a href=\"/category/news/blog-perspectives/\" rel=\"category tag\">Blog</a>, <a href=\"/category/news/\" rel=\"category tag\">News</a></span> | <span class=\"posted-on\"><span class=\"published\" itemprop=\"datePublished\"> March 19, 2026 </span></span></div>\t\t</header>\n\t\t<p class=\"read-more\"> <a href=\"/ai-academy/restore-wordpress-page-wpengine-backup/\"> <span class=\"screen-reader-text\">How to Restore a Single WordPress Page from a WP Engine Backup (Without Restoring the Whole Site)</span> Read More »</a></p>\t\t<div class=\"entry-content clear\"\n\t\titemprop=\"text\"\t\t>\n\t\t\t\t\t</div>\n\t</div>\n</div> \n\t</article>"
+featured_image: "/images/2026/03/engine-logo-guide-restoring-single-wordpress-page-engine.webp"
+baked: true
+sitemap_live: 
+  "lastmod": "2026-04-06T08:57:24+00:00"
+  "images": ["https://thesciencetalk.com/images/2026/03/engine-logo-guide-restoring-single-wordpress-page-engine.webp"]
+---
+<div id="content" class="site-content">
+		<div class="t-container">
+		
+
+	<div id="primary" class="content-area primary">
+
+		
+					<main id="main" class="site-main">
+				
+
+<article
+class="post hentry t-article-single" itemtype="https://schema.org/CreativeWork" itemscope="itemscope">
+
+		<div class="t-breadcrumbs-wrapper">
+		<div class="t-breadcrumbs-inner">
+			<div id="t-breadcrumbs-seo" ><span><span><a href="/">The Science Talk</a></span> ≫ <span class="breadcrumb_last" aria-current="page">How to Restore a Single WordPress Page from a WP Engine Backup (Without Restoring the Whole Site)</span></span></div>		</div>
+	</div>
+	
+	
+<div class="t-no-thumb">
+
+	
+	
+		<header class="entry-header t-no-thumbnail">
+
+			
+			<h1 class="entry-title" itemprop="headline">How to Restore a Single WordPress Page from a WP Engine Backup (Without Restoring the Whole Site)</h1><div class="entry-meta">By <span class="author" itemtype="https://schema.org/Person" itemscope="itemscope" itemprop="author">			<a title="View all posts by Dr. Pranoti Kshirsagar"
+				href="/author/pranoti-kshirsagar/" rel="author"
+				class="url fn n" itemprop="url"				>
+				<span itemprop="name"				>
+				Dr. Pranoti Kshirsagar			</span>
+			</a>
+		</span>
+
+		 / <span class="posted-on"><span class="published" itemprop="datePublished"> March 19, 2026 </span></span></div>
+			
+		</header>
+
+	
+	
+	<div class="entry-content clear"
+	data-t-blocks-layout="true" itemprop="text"	>
+
+		
+		
+<div style="background:#1d2c49;border-radius:10px;padding:1.25rem 1.5rem;margin-bottom:1.5rem">
+  <p style="margin:0 0 0.5rem 0;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.12em;color:rgba(255,255,255,0.6);font-weight:700">Tech stack this works for</p>
+  <div style="display:flex;flex-wrap:wrap;gap:0.4rem">
+    <span style="background:rgba(255,87,87,0.25);color:#ff8080;border-radius:4px;padding:0.2rem 0.65rem;font-weight:600;font-size:0.8rem">WordPress (Gutenberg)</span>
+    <span style="background:rgba(255,87,87,0.25);color:#ff8080;border-radius:4px;padding:0.2rem 0.65rem;font-weight:600;font-size:0.8rem">WP Engine</span>
+    <span style="background:rgba(255,87,87,0.25);color:#ff8080;border-radius:4px;padding:0.2rem 0.65rem;font-weight:600;font-size:0.8rem">WordPress REST API</span>
+    <span style="background:rgba(255,87,87,0.25);color:#ff8080;border-radius:4px;padding:0.2rem 0.65rem;font-weight:600;font-size:0.8rem">Claude AI</span>
+    <span style="background:rgba(255,87,87,0.25);color:#ff8080;border-radius:4px;padding:0.2rem 0.65rem;font-weight:600;font-size:0.8rem">WordPress MCP</span>
+  </div>
+</div>
+
+
+
+<p>Last week, a page on The Science Talk went wrong. Not broken in a minor way — the content had been replaced, and the live page was showing an incomplete version with missing sections, truncated testimonials, and a contact form without its surrounding layout. The backup existed. <strong>The question was how to get the right content back onto a specific page without restoring the entire site.</strong></p>
+
+
+
+<p>This post documents exactly how I did it: extracting a single page from a WP Engine full-site database backup and restoring it to WordPress via the REST API, section by section, without touching anything else.</p>
+
+
+
+<h2 class="b-heading" style="color:#333333"><strong>The problem</strong></h2>
+
+
+
+<p>The page in question was my <a href="/proposal-writing-science-communication/" target="_blank" rel="noopener">proposal writing service page</a> — a custom-built page with 11 distinct content blocks: a hero section, a lifecycle diagram, two UAGB testimonial carousels, a masonry testimonials grid, and a Google Form contact section. During an earlier restoration attempt, only the hero block had been pushed. Everything else was missing.</p>
+
+
+
+<div style="background:#fff8f0;border-left:4px solid #ff5757;border-radius:0 8px 8px 0;padding:1rem 1.25rem;margin:1.25rem 0">
+  <p style="margin:0 0 0.35rem 0;font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#ff5757">The core challenge</p>
+  <p style="margin:0;font-size:0.95rem;color:#333;line-height:1.65">WordPress does not have a native <strong>&#8220;restore single page from backup&#8221;</strong> feature. WP Engine&#8217;s backup system saves your entire site — database and files — as one package. To restore one page, you have to go into the raw database dump and extract it yourself.</p>
+</div>
+
+
+
+<h2 class="b-heading" style="color:#333333"><strong>What you need before you start</strong></h2>
+
+
+
+<ul class="b-list">
+<li>A <strong>WP Engine full backup</strong> downloaded to your local machine — specifically the <code>mysql.sql</code> file inside the backup zip (typically 50–200MB)</li>
+<li>Access to your <strong>WordPress REST API</strong> — via an application password, or a connected MCP tool with write access</li>
+<li><strong>Python 3</strong> installed locally, or any terminal environment that can run scripts</li>
+<li>The <strong>post ID</strong> of the page you want to restore — find it in WP Admin → Pages → Edit, where the URL contains <code>post=XXXXX</code></li>
+</ul>
+
+
+
+<div style="background:#eef2ff;border-radius:8px;padding:0.9rem 1.25rem;margin:0.75rem 0 1.5rem">
+  <p style="margin:0;font-size:0.9rem;color:#1d2c49;line-height:1.65">💡 <strong>Using Claude with the WordPress MCP tool?</strong> You already have REST API write access built in — that is exactly how I pushed the restored content in this workflow.</p>
+</div>
+
+
+
+<h2 class="b-heading" style="color:#333333"><strong>Step-by-step: the restoration workflow</strong></h2>
+
+
+
+<div style="display:flex;align-items:flex-start;gap:1rem;margin:1.5rem 0 0.5rem;padding:1.25rem;background:#fafafa;border-radius:8px;border:1px solid #eee">
+  <div style="background:#ff5757;color:#fff;border-radius:50%;min-width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.85rem;margin-top:1px">1</div>
+  <div>
+    <p style="margin:0 0 0.4rem 0;font-size:1rem;font-weight:700;color:#1d2c49">Locate the database backup file</p>
+    <p style="margin:0;font-size:0.93rem;color:#444;line-height:1.65">In WP Engine, go to <strong>Sites → Backups → Download</strong>. Unzip the archive. The file you need is <code>mysql.sql</code>, found at <code>wp-content/mysql.sql</code>. This is a plain text SQL file — at 80MB+ it is far better to work with it via a script than trying to open it in a text editor.</p>
+  </div>
+</div>
+
+
+
+<div style="display:flex;align-items:flex-start;gap:1rem;margin:0.75rem 0 0.5rem;padding:1.25rem;background:#fafafa;border-radius:8px;border:1px solid #eee">
+  <div style="background:#ff5757;color:#fff;border-radius:50%;min-width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.85rem;margin-top:1px">2</div>
+  <div style="width:100%">
+    <p style="margin:0 0 0.4rem 0;font-size:1rem;font-weight:700;color:#1d2c49">Extract the page content from the database dump</p>
+    <p style="margin:0 0 0.75rem;font-size:0.93rem;color:#444;line-height:1.65">WordPress stores all page content in the <code>wp_posts</code> table. Each page has a <code>post_content</code> field with its full Gutenberg block markup. Run this to extract the row for your specific page:</p>
+  </div>
+</div>
+
+
+
+<pre class="b-code"><code>import re
+
+with open('/path/to/mysql.sql', 'r', encoding='utf-8', errors='replace') as f:
+    sql = f.read()
+
+# Replace YOUR_POST_ID with the actual ID from your WP Admin URL
+pattern = r"\(YOUR_POST_ID,.*?\)(?=,\(|\s*;)"
+match = re.search(pattern, sql, re.DOTALL)
+
+if match:
+    row = match.group(0)
+    with open('extracted_row.txt', 'w') as out:
+        out.write(row)
+    print("Row extracted. Length:", len(row))
+else:
+    print("Post not found — check your post ID")</code></pre>
+
+
+
+<p>Once you have the raw row, find the <code>post_content</code> field — it is the large block of HTML/Gutenberg markup. <strong>Copy everything from the first <code>&lt;!-- wp:</code> to the final closing block comment</strong>, and save it as a plain <code>.html</code> file. This is your restoration file.</p>
+
+
+
+<div style="display:flex;align-items:flex-start;gap:1rem;margin:0.75rem 0 0.5rem;padding:1.25rem;background:#fafafa;border-radius:8px;border:1px solid #eee">
+  <div style="background:#ff5757;color:#fff;border-radius:50%;min-width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.85rem;margin-top:1px">3</div>
+  <div style="width:100%">
+    <p style="margin:0 0 0.4rem 0;font-size:1rem;font-weight:700;color:#1d2c49">Audit the block structure before pushing anything</p>
+    <p style="margin:0 0 0.75rem;font-size:0.93rem;color:#444;line-height:1.65">Before pushing, scan the content to understand exactly what you are restoring. This gives you a checklist to verify against after each API call:</p>
+  </div>
+</div>
+
+
+
+<pre class="b-code"><code>import re
+
+with open('page_content.html', 'r') as f:
+    content = f.read()
+
+blocks = re.findall(r'&lt;!-- wp:[^\s&gt;]+ ', content)
+print(f"Total characters: {len(content)}")
+print("Block types found:")
+for b in blocks:
+    print(" ", b)</code></pre>
+
+
+
+<div style="display:flex;align-items:flex-start;gap:1rem;margin:0.75rem 0 0.5rem;padding:1.25rem;background:#fafafa;border-radius:8px;border:1px solid #eee">
+  <div style="background:#ff5757;color:#fff;border-radius:50%;min-width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.85rem;margin-top:1px">4</div>
+  <div style="width:100%">
+    <p style="margin:0 0 0.4rem 0;font-size:1rem;font-weight:700;color:#1d2c49">Push the content via the WordPress REST API</p>
+    <p style="margin:0 0 0.75rem;font-size:0.93rem;color:#444;line-height:1.65">Generate an application password in <strong>WP Admin → Users → Profile → Application Passwords</strong>, then push your content:</p>
+  </div>
+</div>
+
+
+
+<pre class="b-code"><code>import requests
+from requests.auth import HTTPBasicAuth
+
+with open('page_content.html', 'r') as f:
+    content = f.read()
+
+response = requests.post(
+    'https://yoursite.com/wp-json/wp/v2/pages/YOUR_POST_ID',
+    auth=HTTPBasicAuth('your_username', 'your_application_password'),
+    json={'content': content}
+)
+
+print(response.status_code)
+# Always check the raw field — not rendered
+print(response.json().get('content', {}).get('raw', '')[&#58;500])</code></pre>
+
+
+
+<div style="background:#fff8f0;border-left:4px solid #ff5757;border-radius:0 8px 8px 0;padding:0.9rem 1.25rem;margin:0.5rem 0 1rem">
+  <p style="margin:0 0 0.3rem 0;font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#ff5757">Important</p>
+  <p style="margin:0;font-size:0.9rem;color:#333;line-height:1.65">Always read back the <strong><code>raw</code> field</strong> from the API response — not <code>rendered</code>. The rendered version applies WordPress filters and will look different from your source. Raw shows exactly what was saved.</p>
+</div>
+
+
+
+<div style="display:flex;align-items:flex-start;gap:1rem;margin:0.75rem 0 0.5rem;padding:1.25rem;background:#fafafa;border-radius:8px;border:1px solid #eee">
+  <div style="background:#ff5757;color:#fff;border-radius:50%;min-width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.85rem;margin-top:1px">5</div>
+  <div>
+    <p style="margin:0 0 0.4rem 0;font-size:1rem;font-weight:700;color:#1d2c49">Handle large pages by pushing in accumulating sections</p>
+    <p style="margin:0;font-size:0.93rem;color:#444;line-height:1.65">If your page is large — mine was <strong>24,323 characters across 11 blocks</strong> — you may hit character limits depending on your API client. The approach that worked: push sections 1–5, confirm the raw content saved correctly, then push sections 1–5 plus section 6, and so on. Each call replaces the entire page content, so always send the full accumulated content — not just the new section.</p>
+  </div>
+</div>
+
+
+
+<div style="background:#eef2ff;border-radius:8px;padding:0.9rem 1.25rem;margin:0 0 1rem">
+  <p style="margin:0 0 0.35rem 0;font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#1d2c49">Watch out: UAGB / Spectra blocks</p>
+  <p style="margin:0;font-size:0.9rem;color:#444;line-height:1.65">These blocks store large amounts of JSON configuration inline in the block comment. A single <code>wp:uagb/testimonial</code> block with images can run to <strong>7,000+ characters</strong> on its own — plan your section splits accordingly.</p>
+</div>
+
+
+
+<div style="display:flex;align-items:flex-start;gap:1rem;margin:0.75rem 0 0.5rem;padding:1.25rem;background:#fafafa;border-radius:8px;border:1px solid #eee">
+  <div style="background:#ff5757;color:#fff;border-radius:50%;min-width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.85rem;margin-top:1px">6</div>
+  <div style="width:100%">
+    <p style="margin:0 0 0.4rem 0;font-size:1rem;font-weight:700;color:#1d2c49">Verify the restored page against the backup</p>
+    <p style="margin:0 0 0.75rem;font-size:0.93rem;color:#444;line-height:1.65">Once all sections are pushed, read the <code>raw</code> content back from the API and compare it against your source file:</p>
+  </div>
+</div>
+
+
+
+<pre class="b-code"><code>response = requests.get(
+    'https://yoursite.com/wp-json/wp/v2/pages/YOUR_POST_ID',
+    auth=HTTPBasicAuth('your_username', 'your_application_password'),
+    params={'context': 'edit'}
+)
+
+live_content = response.json()['content']['raw']
+
+with open('page_content.html', 'r') as f:
+    backup_content = f.read()
+
+if live_content.strip() == backup_content.strip():
+    print("✅ Perfect match")
+else:
+    print("⚠️ Differences found")
+    print(f"Live: {len(live_content)} chars | Backup: {len(backup_content)} chars")</code></pre>
+
+
+
+<p>Pay particular attention to <strong>testimonial blocks</strong> — these contain long quote text stored as escaped HTML inside JSON attributes. Always verify quote text against the original SQL dump, not from memory. It is easy to accidentally truncate or, worse, rewrite content that was never yours to change.</p>
+
+
+
+<h2 class="b-heading" style="color:#333333"><strong>What this approach does not fix</strong></h2>
+
+
+
+<p>This method restores the <code>post_content</code> field only. A few things sit outside that field and are unaffected by this process:</p>
+
+
+
+<ul class="b-list">
+<li><strong>Custom page CSS</strong> stored in post meta (e.g. <code>_uag_custom_page_level_css</code>) — requires a separate meta update call if lost</li>
+<li><strong>Yoast SEO meta fields</strong> — title, description, and schema settings live separately</li>
+<li><strong>Featured image assignments</strong> and <strong>page template settings</strong> — these are in post meta, not post content</li>
+</ul>
+
+
+
+<div style="background:#f5f5f5;border:1px solid #e0e0e0;border-radius:8px;padding:1rem 1.25rem;margin:0.75rem 0 1.5rem">
+  <p style="margin:0;font-size:0.93rem;color:#444;line-height:1.65">If your <em>entire site</em> needs restoring, use WP Engine&#8217;s one-click restore instead. This manual approach is <strong>specifically for restoring a single page&#8217;s content without touching anything else</strong> — no downtime, no risk to other pages, no plugin or theme disruption.</p>
+</div>
+
+
+
+<h2 class="b-heading" style="color:#333333"><strong>The result</strong></h2>
+
+
+
+<p>The proposal writing page was fully restored from the 11 March backup: all 11 content blocks live, all testimonial quotes exact, the contact form back in its correct layout, and the custom CSS intact. <strong>The process took one working session and required no WP Engine support ticket, no full-site restore, and no developer access beyond the REST API.</strong></p>
+
+
+
+<p>If you work with a custom WordPress build, run regular full-site backups, and ever find yourself in the same situation — one page gone wrong while everything else is fine — this is the workflow that gets you back without the collateral disruption of a full restore.</p>
+
+
+
+<p>The <a href="https://pranoti.thesciencetalk.com/case-studies/restore-wordpress-wpengine/" target="_blank" rel="noopener">full case study</a> on Pranoti&#8217;s site documents the complete restoration — including a verification script to confirm the restored content matches the backup exactly.</p>
+
+
+
+<p></p>
+
+
+<p><em>The complete technical breakdown is available at <a href="https://pranoti.thesciencetalk.com/ai-guides/restore-wordpress-page-wpengine-backup/" target="_blank" rel="noopener noreferrer">full case study of this WordPress restoration workflow</a> by Dr. Pranoti Kshirsagar.</em></p>
+
+
+
+
+
+
+
+		
+		
+			</div><!-- /article-body -->
+</div>
+
+	<div class="t-single-related-posts-container"><div class="t-related-posts-title-section"> <h2 class="t-related-posts-title"> Related Posts </h2> </div><div class="t-related-posts-wrapper">						<article class="t-related-post post has-post-thumbnail hentry">
+							<div class="t-related-posts-inner-section">
+								<div class="t-related-post-content">
+									<div class="t-related-post-featured-section post-has-thumb"><div class="post-thumb-img-content post-thumb"><a aria-label="Read more about ERC Consolidator Grant 2027: Everything Mid-Career Researchers Need to Know" href="/services/grants-fundraising/erc-consolidator-grant-2027/"><img width="1000" height="625" src="/images/2026/04/erc-consolidator-grant-guide-mid-career-researchers.webp" class="w-post-image" alt="ERC Consolidator Grant 2026 – guide for mid-career researchers" itemprop="" decoding="async" fetchpriority="high" srcset="/images/2026/04/erc-consolidator-grant-guide-mid-career-researchers-480w.webp 480w, /images/2026/04/erc-consolidator-grant-guide-mid-career-researchers-800w.webp 800w, /images/2026/04/erc-consolidator-grant-guide-mid-career-researchers-1200w.webp 1200w, /images/2026/04/erc-consolidator-grant-guide-mid-career-researchers-1600w.webp 1600w, /images/2026/04/erc-consolidator-grant-guide-mid-career-researchers.webp 1900w" sizes="(max-width: 1000px) 100vw, 1000px" /></a> </div></div>														<header class="entry-header related-entry-header">
+																	<h3 class="t-related-post-title entry-title">
+				<a href="/services/grants-fundraising/erc-consolidator-grant-2027/" target="_self" rel="bookmark noopener noreferrer">ERC Consolidator Grant 2027: Everything Mid-Career Researchers Need to Know</a>
+			</h3>
+		<div class="entry-meta"><span class="cat-links"><a href="/category/news/blog-perspectives/" rel="category tag">Blog</a>, <a href="/category/services/grants-fundraising/" rel="category tag">Grants &amp; Fundraising</a>, <a href="/category/news/" rel="category tag">News</a></span> | <span class="posted-on"><span class="published" itemprop="datePublished"> April 6, 2026 </span></span></div>														</header>
+																						<div class="entry-content clear">
+																			</div>
+								</div>
+							</div>
+						</article>
+											<article class="t-related-post post has-post-thumbnail hentry">
+							<div class="t-related-posts-inner-section">
+								<div class="t-related-post-content">
+									<div class="t-related-post-featured-section post-has-thumb"><div class="post-thumb-img-content post-thumb"><a aria-label="Read more about ERC Advanced Grant 2027: Everything Scientists Need to Know" href="/services/grants-fundraising/erc-advanced-grant-2027-everything-scientists-need-to-know/"><img width="1000" height="625" src="/images/2026/03/erc-advanced-grant-guide-established-research-leaders.webp" class="w-post-image" alt="ERC Advanced Grant 2027 – guide for established research leaders" itemprop="" decoding="async" srcset="/images/2026/03/erc-advanced-grant-guide-established-research-leaders-480w.webp 480w, /images/2026/03/erc-advanced-grant-guide-established-research-leaders-800w.webp 800w, /images/2026/03/erc-advanced-grant-guide-established-research-leaders-1200w.webp 1200w, /images/2026/03/erc-advanced-grant-guide-established-research-leaders.webp 1600w" sizes="(max-width: 1000px) 100vw, 1000px" /></a> </div></div>														<header class="entry-header related-entry-header">
+																	<h3 class="t-related-post-title entry-title">
+				<a href="/services/grants-fundraising/erc-advanced-grant-2027-everything-scientists-need-to-know/" target="_self" rel="bookmark noopener noreferrer">ERC Advanced Grant 2027: Everything Scientists Need to Know</a>
+			</h3>
+		<div class="entry-meta"><span class="cat-links"><a href="/category/news/blog-perspectives/" rel="category tag">Blog</a>, <a href="/category/services/grants-fundraising/" rel="category tag">Grants &amp; Fundraising</a>, <a href="/category/news/" rel="category tag">News</a>, <a href="/category/services/" rel="category tag">Services</a></span> | <span class="posted-on"><span class="published" itemprop="datePublished"> September 10, 2026 </span></span></div>														</header>
+																						<div class="entry-content clear">
+																			</div>
+								</div>
+							</div>
+						</article>
+											<article class="t-related-post post has-post-thumbnail hentry">
+							<div class="t-related-posts-inner-section">
+								<div class="t-related-post-content">
+									<div class="t-related-post-featured-section post-has-thumb"><div class="post-thumb-img-content post-thumb"><a aria-label="Read more about 11 ERC Starting Grant Winners: Under the Microscope Podcast Guests" href="/news/erc-starting-grant-winners-under-the-microscope-podcast/"><img width="1000" height="525" src="/images/2026/08/erc-starting-grantees.webp" class="w-post-image" alt="11 ERC Starting Grant Winners: Under the Microscope Podcast Guests" itemprop="" decoding="async" srcset="/images/2026/08/erc-starting-grantees-480w.webp 480w, /images/2026/08/erc-starting-grantees-800w.webp 800w, /images/2026/08/erc-starting-grantees.webp 1200w" sizes="(max-width: 1000px) 100vw, 1000px" /></a> </div></div>														<header class="entry-header related-entry-header">
+																	<h3 class="t-related-post-title entry-title">
+				<a href="/news/erc-starting-grant-winners-under-the-microscope-podcast/" target="_self" rel="bookmark noopener noreferrer">11 ERC Starting Grant Winners: Under the Microscope Podcast Guests</a>
+			</h3>
+		<div class="entry-meta"><span class="cat-links"><a href="/category/services/grants-fundraising/" rel="category tag">Grants &amp; Fundraising</a>, <a href="/category/news/" rel="category tag">News</a>, <a href="/category/services/" rel="category tag">Services</a></span> | <span class="posted-on"><span class="published" itemprop="datePublished"> August 14, 2026 </span></span></div>														</header>
+																						<div class="entry-content clear">
+																			</div>
+								</div>
+							</div>
+						</article>
+					</div> </div>
+</article>
+
+<nav class="post-navigation" aria-label="Posts">
+				<div class="nav-links"><div class="nav-previous"><a title="ERC Advanced Grant 2026: Everything Established Researchers Need to Know" href="/services/grants-fundraising/erc-advanced-grant-2026/" rel="prev"><span class="t-left-arrow" aria-hidden="true">&larr;</span> Previous Post</a></div><div class="nav-next"><a title="Villum Investigator 2026: Grant Quick Reference" href="/services/grants-fundraising/villum-investigator-2026/" rel="next">Next Post <span class="t-right-arrow" aria-hidden="true">&rarr;</span></a></div></div>
+		</nav>			</main>
+			
+		
+	</div>
+
+
+	</div> 
+	</div>

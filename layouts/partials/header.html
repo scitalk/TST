@@ -1,0 +1,133 @@
+{{- /* Header and menu. The menu exists twice: desktop (m-menu) and mobile (main-header-menu). Edit both. */ -}}
+{{- $p := replaceRE `page/\d+/$` "" .RelPermalink -}}
+<script>
+(function (b, q) { function f() { b.toggle('t-header-break-point', q.matches); b.toggle('t-desktop', !q.matches); } f(); q.addEventListener('change', f); })(document.body.classList, matchMedia('(max-width: 921.99px)'));
+</script>
+<a
+class="skip-link screen-reader-text"
+href="#content">
+Skip to content</a>
+<div
+class="site" id="page">
+<header
+class="site-header header-main-layout-1 t-logo-title-inline" id="masthead" itemtype="https://schema.org/WPHeader" itemscope="itemscope" itemid="#masthead"		>
+<div id="t-desktop-header">
+<div class="t-main-header-wrap main-header-bar-wrap">
+<div class="t-primary-header-bar main-header-bar" data-section="section-primary-header-builder">
+<div class="site-primary-header-wrap t-builder-grid-row-container t-container" data-section="section-primary-header-builder">
+<div class="t-builder-grid-row">
+<div class="site-header-section t-flex">
+<div class="t-builder-layout-element t-flex" data-section="title_tagline">
+<div
+class="site-branding t-site-identity" itemtype="https://schema.org/Organization" itemscope="itemscope"				>
+<span class="site-logo-img"><a href="/" class="custom-logo-link" rel="home"{{ if eq $p "/" }} aria-current="page"{{ end }}><img width="60" height="60" src="/images/2024/05/science-talk-logo-high-resolution-2.webp" alt="The Science Talk" decoding="async" srcset="/images/2024/05/science-talk-logo-high-resolution-2.webp 1x, /images/2024/05/science-talk-logo-high-resolution.webp 2x" sizes="(max-width: 60px) 100vw, 60px" /></a></span>				</div>
+<!-- .site-branding -->
+</div>
+</div>
+<div class="site-header-section t-flex t-grid-right-section">
+<div class="t-builder-menu-1 t-builder-menu t-flex t-builder-layout-element" data-section="section-hb-menu-1">
+<div class="t-main-header-bar-alignment"><div id="m-menu-wrap-primary"><div class="m-menu-toggle"><div class="m-toggle-blocks-left"></div><div class="m-toggle-blocks-center"></div><div class="m-toggle-blocks-right"><div class='m-toggle-block m-toggle-block-0' id='m-toggle-block-0'><button aria-controls="m-menu-primary" aria-expanded="false" aria-haspopup="true" aria-label="Toggle Menu" class="m-toggle-animated m-toggle-animated-slider" type="button">
+<span class="m-toggle-animated-box">
+<span class="m-toggle-animated-inner"></span>
+</span>
+</button></div></div></div><ul id="m-menu-primary" class="m-no-js" data-effect="fade_up"><li class="m-menu-item m-menu-item-has-children m-menu-megamenu m-menu-grid m-menu-item{{ if eq $p "/podcast-as-a-service/" }} m-current-menu-item{{ end }}{{ if in (slice "/proposal-writing-science-communication/" "/podcast-as-a-service/" "/european-innovation-council-business-acceleration-services/") $p }} m-current-menu-ancestor{{ end }}"><a class="m-menu-link" href="/podcast-as-a-service/" aria-expanded="false" aria-controls="m-sub-menu-16349"{{ if eq $p "/podcast-as-a-service/" }} aria-current="page"{{ end }}>Services<span class="m-indicator" aria-hidden="true"></span></a>
+<ul class="m-sub-menu" role='presentation' id='m-sub-menu-16349'>
+<li class="m-menu-row">
+<ul class="m-sub-menu" style='--columns:12' role='presentation'>
+<li class="m-menu-column m-menu-columns-12-of-12" style="--columns:12; --span:12">
+<ul class="m-sub-menu">
+<li class="m-menu-item{{ if eq $p "/proposal-writing-science-communication/" }} m-current-menu-item{{ end }}"><a class="m-menu-link" href="/proposal-writing-science-communication/"{{ if eq $p "/proposal-writing-science-communication/" }} aria-current="page"{{ end }}>Impact Strategy for Research Proposals</a></li>		</ul>
+</li>	</ul>
+</li><li class="m-menu-row">
+<ul class="m-sub-menu" style='--columns:12' role='presentation'>
+<li class="m-menu-column m-menu-columns-12-of-12" style="--columns:12; --span:12">
+<ul class="m-sub-menu">
+<li class="m-menu-item{{ if eq $p "/podcast-as-a-service/" }} m-current-menu-item{{ end }}"><a class="m-menu-link" href="/podcast-as-a-service/"{{ if eq $p "/podcast-as-a-service/" }} aria-current="page"{{ end }}>Audio Visual Digital Storytelling</a></li>		</ul>
+</li><li class="m-menu-column m-menu-columns-12-of-12" style="--columns:12; --span:12"></li><li class="m-menu-column m-menu-columns-12-of-12" style="--columns:12; --span:12">
+<ul class="m-sub-menu">
+<li class="m-menu-item{{ if eq $p "/european-innovation-council-business-acceleration-services/" }} m-current-menu-item{{ end }}"><a class="m-menu-link" href="/european-innovation-council-business-acceleration-services/"{{ if eq $p "/european-innovation-council-business-acceleration-services/" }} aria-current="page"{{ end }}>EIC Business Acceleration Services</a></li>		</ul>
+</li>	</ul>
+</li></ul>
+</li><li class="m-menu-item m-menu-item-has-children m-menu-megamenu m-menu-grid{{ if eq $p "/science-communication-trainings/" }} m-current-menu-item{{ end }}{{ if in (slice "/personal-branding-training-for-scientists/" "/genai-proposal-writing-workshop/" "/ai-for-scientists-compliant-ethical-powerful/") $p }} m-current-menu-ancestor{{ end }}"><a class="m-menu-link" href="/science-communication-trainings/" aria-expanded="false" aria-controls="m-sub-menu-16351"{{ if eq $p "/science-communication-trainings/" }} aria-current="page"{{ end }}>Trainings<span class="m-indicator" aria-hidden="true"></span></a>
+<ul class="m-sub-menu" role='presentation' id='m-sub-menu-16351'>
+<li class="m-menu-row">
+<ul class="m-sub-menu" style='--columns:12' role='presentation'>
+<li class="m-menu-column m-menu-columns-12-of-12" style="--columns:12; --span:12">
+<ul class="m-sub-menu">
+<li class="m-menu-item{{ if eq $p "/personal-branding-training-for-scientists/" }} m-current-menu-item{{ end }}"><a class="m-menu-link" href="/personal-branding-training-for-scientists/"{{ if eq $p "/personal-branding-training-for-scientists/" }} aria-current="page"{{ end }}>Personal Branding for Scientists</a></li><li class="m-menu-item m-menu-item-has-children{{ if in (slice "/genai-proposal-writing-workshop/" "/ai-for-scientists-compliant-ethical-powerful/") $p }} m-current-menu-ancestor{{ end }}"><a class="m-menu-link" href="#">AI Integration & Automation<span class="m-indicator" aria-hidden="true"></span></a>
+<ul class="m-sub-menu">
+<li class="m-menu-item{{ if eq $p "/genai-proposal-writing-workshop/" }} m-current-menu-item{{ end }}"><a class="m-menu-link" href="/genai-proposal-writing-workshop/"{{ if eq $p "/genai-proposal-writing-workshop/" }} aria-current="page"{{ end }}>Supercharge your Proposal Writing with GenAI</a></li><li class="m-menu-item{{ if eq $p "/ai-for-scientists-compliant-ethical-powerful/" }} m-current-menu-item{{ end }}"><a class="m-menu-link" href="/ai-for-scientists-compliant-ethical-powerful/"{{ if eq $p "/ai-for-scientists-compliant-ethical-powerful/" }} aria-current="page"{{ end }}>AI for Scientists: Compliance, Tools, Workflows</a></li>			</ul>
+</li>		</ul>
+</li>	</ul>
+</li><li class="m-menu-row">
+<ul class="m-sub-menu" style='--columns:12' role='presentation'>
+<li class="m-menu-column m-menu-columns-12-of-12" style="--columns:12; --span:12">
+<ul class="m-sub-menu">
+<li class="m-menu-item"><a class="m-menu-link" href="https://cxomindset.thesciencetalk.com/">CXO Mindset for Leaders</a></li>		</ul>
+</li>	</ul>
+</li></ul>
+</li><li class="m-menu-item{{ if eq $p "/the-science-talk-podcasts/" }} m-current-menu-item{{ end }}"><a class="m-menu-link" href="/the-science-talk-podcasts/"{{ if eq $p "/the-science-talk-podcasts/" }} aria-current="page"{{ end }}>Podcasts</a></li><li class="m-menu-item{{ if eq $p "/news/" }} m-current-menu-item{{ end }}"><a class="m-menu-link" href="/news/"{{ if eq $p "/news/" }} aria-current="page"{{ end }}>News</a></li><li class="m-menu-item{{ if eq $p "/contact-us/" }} m-current-menu-item{{ end }}"><a class="m-menu-link" href="/contact-us/"{{ if eq $p "/contact-us/" }} aria-current="page"{{ end }}>Contact us</a></li></ul><button aria-controls="m-menu-primary" aria-label="Close" class='m-close'></button></div></div>		</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div> <!-- Main Header Bar Wrap -->
+<div id="t-mobile-header" class="t-mobile-header-wrap" data-type="dropdown">
+<div class="t-main-header-wrap main-header-bar-wrap" >
+<div class="t-primary-header-bar main-header-bar site-primary-header-wrap" data-section="section-primary-header-builder">
+<div class="t-builder-grid-row">
+<div class="site-header-section t-flex">
+<div class="t-builder-layout-element t-flex" data-section="title_tagline">
+<div
+class="site-branding t-site-identity" itemtype="https://schema.org/Organization" itemscope="itemscope"				>
+<span class="site-logo-img"><a href="/" class="custom-logo-link" rel="home"{{ if eq $p "/" }} aria-current="page"{{ end }}><img width="60" height="60" src="/images/2024/05/science-talk-logo-high-resolution-2.webp" alt="The Science Talk" decoding="async" srcset="/images/2024/05/science-talk-logo-high-resolution-2.webp 1x, /images/2024/05/science-talk-logo-high-resolution.webp 2x" sizes="(max-width: 60px) 100vw, 60px" /></a></span>				</div>
+<!-- .site-branding -->
+</div>
+</div>
+<div class="site-header-section t-flex t-grid-right-section">
+<div class="t-builder-layout-element t-flex" data-section="section-header-mobile-trigger">
+<div class="t-button-wrap">
+<button
+type="button"
+class="menu-toggle main-header-menu-toggle t-mobile-menu-trigger-minimal"
+aria-expanded="false"
+aria-label="Main menu toggle"
+>
+<span class="mobile-menu-toggle-icon">
+<span class="ic-svg-iconset t-inline-flex"><svg class='t-mobile-svg' fill='currentColor' width='24' height='24' viewBox='0 0 24 24'><path d='M3 13h18c0.552 0 1-0.448 1-1s-0.448-1-1-1h-18c-0.552 0-1 0.448-1 1s0.448 1 1 1zM3 7h18c0.552 0 1-0.448 1-1s-0.448-1-1-1h-18c-0.552 0-1 0.448-1 1s0.448 1 1 1zM3 19h18c0.552 0 1-0.448 1-1s-0.448-1-1-1h-18c-0.552 0-1 0.448-1 1s0.448 1 1 1z'></path></svg></span><span class="ic-svg-iconset t-inline-flex"><svg class='t-mobile-svg t-close-svg' fill='currentColor' width='24' height='24' viewBox='0 0 24 24'><path d='M5.293 6.707l5.293 5.293-5.293 5.293c-0.391 0.391-0.391 1.024 0 1.414s1.024 0.391 1.414 0l5.293-5.293 5.293 5.293c0.391 0.391 1.024 0.391 1.414 0s0.391-1.024 0-1.414l-5.293-5.293 5.293-5.293c0.391-0.391 0.391-1.024 0-1.414s-1.024-0.391-1.414 0l-5.293 5.293-5.293-5.293c-0.391-0.391-1.024-0.391-1.414 0s-0.391 1.024 0 1.414z'></path></svg></span>					</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="t-mobile-header-content content-align-flex-start">
+<div class="t-builder-menu-mobile t-builder-menu t-builder-layout-element" data-section="section-header-mobile-menu">
+<div class="t-main-header-bar-alignment"><div class="main-header-bar-navigation"><nav class="site-navigation t-flex-grow-1" aria-label="Site Navigation: Pages" itemtype="https://schema.org/SiteNavigationElement" itemscope="itemscope"><div class="main-navigation"><ul class="main-header-menu t-nav-menu t-flex submenu-with-border th-menu-animation-fade stack-on-mobile"><li class="m-menu-item menu-item menu-item-has-children{{ if eq $p "/podcast-as-a-service/" }} current-menu-item{{ end }}{{ if in (slice "/proposal-writing-science-communication/" "/podcast-as-a-service/" "/european-innovation-council-business-acceleration-services/") $p }} current-menu-ancestor{{ end }}"><a href="/podcast-as-a-service/" aria-expanded="false" class="menu-link"{{ if eq $p "/podcast-as-a-service/" }} aria-current="page"{{ end }}>Services<span role="button" class="dropdown-menu-toggle t-header-navigation-arrow" tabindex="0" aria-expanded="false" aria-label="Toggle Services submenu" aria-haspopup="true"><span class="t-icon icon-arrow"><svg viewBox="57 35.171 26 16.043" width="26" height="16.043" aria-hidden="true"><path d="M57.5,38.193l12.5,12.5l12.5-12.5l-2.5-2.5l-10,10l-10-10L57.5,38.193z" /></svg></span></span></a><button class="t-menu-toggle" aria-expanded="false" aria-label="Toggle Services submenu"><span class="t-icon icon-arrow"><svg viewBox="57 35.171 26 16.043" width="26" height="16.043" aria-hidden="true"><path d="M57.5,38.193l12.5,12.5l12.5-12.5l-2.5-2.5l-10,10l-10-10L57.5,38.193z" /></svg></span></button>
+<ul class="sub-menu">
+<li class="menu-item{{ if eq $p "/proposal-writing-science-communication/" }} current-menu-item{{ end }}"><a href="/proposal-writing-science-communication/" class="menu-link"{{ if eq $p "/proposal-writing-science-communication/" }} aria-current="page"{{ end }}><span class="t-icon icon-arrow"><svg viewBox="57 35.171 26 16.043" width="26" height="16.043" aria-hidden="true"><path d="M57.5,38.193l12.5,12.5l12.5-12.5l-2.5-2.5l-10,10l-10-10L57.5,38.193z" /></svg></span>Impact Strategy for Research Proposals</a></li>
+<li class="menu-item{{ if eq $p "/podcast-as-a-service/" }} current-menu-item{{ end }}"><a href="/podcast-as-a-service/" class="menu-link"{{ if eq $p "/podcast-as-a-service/" }} aria-current="page"{{ end }}><span class="t-icon icon-arrow"><svg viewBox="57 35.171 26 16.043" width="26" height="16.043" aria-hidden="true"><path d="M57.5,38.193l12.5,12.5l12.5-12.5l-2.5-2.5l-10,10l-10-10L57.5,38.193z" /></svg></span>Audio Visual Digital Storytelling</a></li>
+<li class="menu-item{{ if eq $p "/european-innovation-council-business-acceleration-services/" }} current-menu-item{{ end }}"><a href="/european-innovation-council-business-acceleration-services/" class="menu-link"{{ if eq $p "/european-innovation-council-business-acceleration-services/" }} aria-current="page"{{ end }}><span class="t-icon icon-arrow"><svg viewBox="57 35.171 26 16.043" width="26" height="16.043" aria-hidden="true"><path d="M57.5,38.193l12.5,12.5l12.5-12.5l-2.5-2.5l-10,10l-10-10L57.5,38.193z" /></svg></span>EIC Business Acceleration Services</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-has-children{{ if eq $p "/science-communication-trainings/" }} current-menu-item{{ end }}{{ if in (slice "/genai-proposal-writing-workshop/" "/ai-for-scientists-compliant-ethical-powerful/" "/personal-branding-training-for-scientists/") $p }} current-menu-ancestor{{ end }}"><a href="/science-communication-trainings/" aria-expanded="false" class="menu-link"{{ if eq $p "/science-communication-trainings/" }} aria-current="page"{{ end }}>Trainings<span role="button" class="dropdown-menu-toggle t-header-navigation-arrow" tabindex="0" aria-expanded="false" aria-label="Toggle Trainings submenu" aria-haspopup="true"><span class="t-icon icon-arrow"><svg viewBox="57 35.171 26 16.043" width="26" height="16.043" aria-hidden="true"><path d="M57.5,38.193l12.5,12.5l12.5-12.5l-2.5-2.5l-10,10l-10-10L57.5,38.193z" /></svg></span></span></a><button class="t-menu-toggle" aria-expanded="false" aria-label="Toggle Trainings submenu"><span class="t-icon icon-arrow"><svg viewBox="57 35.171 26 16.043" width="26" height="16.043" aria-hidden="true"><path d="M57.5,38.193l12.5,12.5l12.5-12.5l-2.5-2.5l-10,10l-10-10L57.5,38.193z" /></svg></span></button>
+<ul class="sub-menu">
+<li class="menu-item menu-item-has-children{{ if in (slice "/genai-proposal-writing-workshop/" "/ai-for-scientists-compliant-ethical-powerful/") $p }} current-menu-ancestor{{ end }}"><a href="#" aria-expanded="false" class="menu-link"><span class="t-icon icon-arrow"><svg viewBox="57 35.171 26 16.043" width="26" height="16.043" aria-hidden="true"><path d="M57.5,38.193l12.5,12.5l12.5-12.5l-2.5-2.5l-10,10l-10-10L57.5,38.193z" /></svg></span>AI Integration &#038; Automation<span role="button" class="dropdown-menu-toggle t-header-navigation-arrow" tabindex="0" aria-expanded="false" aria-label="Toggle AI Integration &amp; Automation submenu" aria-haspopup="true"><span class="t-icon icon-arrow"><svg viewBox="57 35.171 26 16.043" width="26" height="16.043" aria-hidden="true"><path d="M57.5,38.193l12.5,12.5l12.5-12.5l-2.5-2.5l-10,10l-10-10L57.5,38.193z" /></svg></span></span></a><button class="t-menu-toggle" aria-expanded="false" aria-label="Toggle AI Integration &amp; Automation submenu"><span class="t-icon icon-arrow"><svg viewBox="57 35.171 26 16.043" width="26" height="16.043" aria-hidden="true"><path d="M57.5,38.193l12.5,12.5l12.5-12.5l-2.5-2.5l-10,10l-10-10L57.5,38.193z" /></svg></span></button>
+<ul class="sub-menu">
+<li class="menu-item{{ if eq $p "/genai-proposal-writing-workshop/" }} current-menu-item{{ end }}"><a href="/genai-proposal-writing-workshop/" class="menu-link"{{ if eq $p "/genai-proposal-writing-workshop/" }} aria-current="page"{{ end }}><span class="t-icon icon-arrow"><svg viewBox="57 35.171 26 16.043" width="26" height="16.043" aria-hidden="true"><path d="M57.5,38.193l12.5,12.5l12.5-12.5l-2.5-2.5l-10,10l-10-10L57.5,38.193z" /></svg></span>Supercharge your Proposal Writing with GenAI</a></li>
+<li class="menu-item{{ if eq $p "/ai-for-scientists-compliant-ethical-powerful/" }} current-menu-item{{ end }}"><a href="/ai-for-scientists-compliant-ethical-powerful/" class="menu-link"{{ if eq $p "/ai-for-scientists-compliant-ethical-powerful/" }} aria-current="page"{{ end }}><span class="t-icon icon-arrow"><svg viewBox="57 35.171 26 16.043" width="26" height="16.043" aria-hidden="true"><path d="M57.5,38.193l12.5,12.5l12.5-12.5l-2.5-2.5l-10,10l-10-10L57.5,38.193z" /></svg></span>AI for Scientists: Compliance, Tools, Workflows</a></li>
+</ul>
+</li>
+<li class="menu-item{{ if eq $p "/personal-branding-training-for-scientists/" }} current-menu-item{{ end }}"><a href="/personal-branding-training-for-scientists/" class="menu-link"{{ if eq $p "/personal-branding-training-for-scientists/" }} aria-current="page"{{ end }}><span class="t-icon icon-arrow"><svg viewBox="57 35.171 26 16.043" width="26" height="16.043" aria-hidden="true"><path d="M57.5,38.193l12.5,12.5l12.5-12.5l-2.5-2.5l-10,10l-10-10L57.5,38.193z" /></svg></span>Personal Branding for Scientists</a></li>
+<li class="menu-item"><a href="https://cxomindset.thesciencetalk.com/" class="menu-link"><span class="t-icon icon-arrow"><svg viewBox="57 35.171 26 16.043" width="26" height="16.043" aria-hidden="true"><path d="M57.5,38.193l12.5,12.5l12.5-12.5l-2.5-2.5l-10,10l-10-10L57.5,38.193z" /></svg></span>CXO Mindset for Leaders</a></li>
+</ul>
+</li>
+<li class="menu-item{{ if eq $p "/the-science-talk-podcasts/" }} current-menu-item{{ end }}"><a href="/the-science-talk-podcasts/" class="menu-link"{{ if eq $p "/the-science-talk-podcasts/" }} aria-current="page"{{ end }}>Podcasts</a></li>
+<li class="menu-item{{ if eq $p "/news/" }} current-menu-item{{ end }}"><a href="/news/" class="menu-link"{{ if eq $p "/news/" }} aria-current="page"{{ end }}>News</a></li>
+<li class="menu-item{{ if eq $p "/contact-us/" }} current-menu-item{{ end }}"><a href="/contact-us/" class="menu-link"{{ if eq $p "/contact-us/" }} aria-current="page"{{ end }}>Contact us</a></li>
+</ul></div></nav></div></div>		</div>
+</div>
+</div>
+</header><!-- #masthead -->

@@ -1,0 +1,2 @@
+{{- $t := .Title }}{{ range .Params.seo }}{{ with .title }}{{ $t = . }}{{ end }}{{ end -}}
+{{- partial "xml/feed.html" (dict "page" . "title" $t "posts" (partial "term-pages.html" .)) -}}

@@ -1,0 +1,22 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="/fonts/montserrat/JTUSjIg1_i6t8kCHKm459Wlhyw.woff2" as="font" type="font/woff2" crossorigin>
+{{ if .d.seo }}<meta name="robots" content="{{ .d.robots | default "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" }}">
+{{ partial "seo.html" (dict "page" .page "d" .d "pager" .pager) }}{{ else }}{{ partial "seo-default.html" .page }}{{ end }}
+<link rel="dns-prefetch" href="//www.googletagmanager.com">
+<link rel="alternate" type="application/rss+xml" title="The Science Talk » Feed" href="/feed/">
+{{- with .d.feed_title }}
+<link rel="alternate" type="application/rss+xml" title="{{ . }}" href="{{ $.page.RelPermalink }}feed/">
+{{- end }}
+{{- $css := slice "site" }}{{ if eq .page.Layout "erc-grants" }}{{ $css = $css | append "erc-grants" }}{{ end }}
+{{- range $css | append (.d.css | default slice) }}
+{{- $c := resources.Get (printf "css/%s.css" .) }}{{ if not $c }}{{ errorf "missing css/%s.css" . }}{{ end }}{{ $c = $c | fingerprint }}
+<link rel="stylesheet" href="{{ $c.RelPermalink }}">
+{{- end }}
+{{- range slice "site" | append (.d.js | default slice) }}
+<script src="{{ (resources.Get (printf "js/%s.js" .) | fingerprint).RelPermalink }}" defer></script>
+{{- end }}
+{{ partial "analytics.html" . }}
+<link rel="icon" href="/images/2025/06/science-talk-logo-circle-site-icon.webp" sizes="32x32">
+<link rel="icon" href="/images/2025/06/science-talk-logo-circle-site-icon.webp" sizes="192x192">
+<link rel="apple-touch-icon" href="/images/2025/06/science-talk-logo-circle-site-icon.webp">

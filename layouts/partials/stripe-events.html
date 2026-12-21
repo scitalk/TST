@@ -1,0 +1,54 @@
+{{- /* Sends a purchase_intent event to Analytics when a Stripe link is clicked */ -}}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Find all links pointing to Stripe payment links
+        const stripeLinks = document.querySelectorAll('a[href*="buy.stripe.com"]');
+        
+        stripeLinks.forEach(function(link) {
+            link.addEventListener('click', function(e) {
+                // Extract product info from the button context
+                const container = link.closest('div[style*="background:linear-gradient"]');
+                let productName = 'Unknown Product';
+                let productPrice = 'Unknown';
+                
+                if (container) {
+                    // Extract product name from the heading
+                    const heading = container.querySelector('p[style*="font-size:1.05rem"]');
+                    if (heading) {
+                        productName = heading.textContent.trim();
+                    }
+                    
+                    // Extract price from button text
+                    const buttonText = link.textContent;
+                    const priceMatch = buttonText.match(/€(\d+)/);
+                    if (priceMatch) {
+                        productPrice = priceMatch[1];
+                    }
+                }
+                
+                // Get page context
+                const pageTitle = document.title;
+                const pageUrl = window.location.href;
+                
+                // Send event to GA4 (if gtag is available and user has consented)
+                if (typeof gtag !== 'undefined') {
+                    gtag('event', 'purchase_intent', {
+                        'event_category': 'Product Interest',
+                        'event_label': productName,
+                        'value': parseFloat(productPrice) || 0,
+                        'currency': 'EUR',
+                        'page_title': pageTitle,
+                        'page_url': pageUrl,
+                        'button_text': link.textContent.trim(),
+                        'stripe_link': link.href
+                    });
+                }
+                
+                // Also send to Microsoft Clarity if available
+                if (typeof clarity !== 'undefined') {
+                    clarity('set', 'stripe_click', productName);
+                }
+            });
+        });
+    });
+    </script>

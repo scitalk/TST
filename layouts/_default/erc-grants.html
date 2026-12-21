@@ -1,0 +1,69 @@
+{{- /* ERC grants: main text on the left, sidebar on the right.
+       Use it for a post by putting this in the front matter:   layout: "erc-grants"
+       The sidebar is sticky: it stays in view while scrolling (wide screens only).
+
+       Write only the post's own text. These marker lines split it into parts:
+         (text before the first marker)   full width, above the two columns (optional)
+         <!-- main -->                    left column: the body text
+         <!-- sidebar -->                 right column: resource kit, "You might be interested in", About box
+         <!-- below -->                   full width, under the two columns (optional)
+       Without <!-- main --> the whole text runs full width with no sidebar.
+       Breadcrumb, title, byline, related posts and previous/next links are generated.
+       Styles: assets/css/erc-grants.css */ -}}
+{{ define "main" }}
+{{- $p := . -}}
+{{- $aslug := "thesciencetalk" }}{{ with .Params.author }}{{ $aslug = index . 0 }}{{ end -}}
+{{- $author := index site.Params.authors $aslug | default $aslug -}}
+{{- $parts := split (string .Content) "<!-- main -->" -}}
+{{- $above := index $parts 0 }}{{ $main := "" }}{{ $side := "" }}{{ $below := "" -}}
+{{- if gt (len $parts) 1 -}}
+{{- $rest := split (index $parts 1) "<!-- below -->" -}}
+{{- if gt (len $rest) 1 }}{{ $below = index $rest 1 }}{{ end -}}
+{{- $cols := split (index $rest 0) "<!-- sidebar -->" -}}
+{{- $main = index $cols 0 }}{{ if gt (len $cols) 1 }}{{ $side = index $cols 1 }}{{ end -}}
+{{- end -}}
+<div id="content" class="site-content">
+<div class="t-container">
+<div id="primary" class="content-area primary">
+<main id="main" class="site-main">
+<article class="post hentry t-article-single" itemtype="https://schema.org/CreativeWork" itemscope="itemscope">
+<div class="t-breadcrumbs-wrapper"><div class="t-breadcrumbs-inner"><div id="t-breadcrumbs-seo"><span><span><a href="/">The Science Talk</a></span> ≫ <span class="breadcrumb_last" aria-current="page">{{ .Title }}</span></span></div></div></div>
+<div class="t-no-thumb">
+<header class="entry-header t-no-thumbnail">
+<h1 class="entry-title" itemprop="headline">{{ .Title }}</h1><div class="entry-meta">By <span class="author" itemtype="https://schema.org/Person" itemscope="itemscope" itemprop="author"><a title="View all posts by {{ $author }}" href="/author/{{ $aslug }}/" rel="author" class="url fn n" itemprop="url"><span itemprop="name">{{ $author }}</span></a></span> / <span class="posted-on"><span class="published" itemprop="datePublished"> {{ .Date.Format site.Params.dateFormat }} </span></span></div>
+</header>
+<div class="entry-content clear" data-t-blocks-layout="true" itemprop="text">
+{{ $above | safeHTML }}
+{{- with $main }}
+<div class="erc-columns{{ if not $side }} erc-no-sidebar{{ end }}">
+<div class="erc-main">
+{{ . | safeHTML }}
+</div>
+{{- with $side }}
+<aside class="erc-sidebar" aria-label="Related resources">
+{{ . | safeHTML }}
+</aside>
+<script>(function(){var s=document.querySelector(".erc-sidebar");new ResizeObserver(function(){s.style.setProperty("--sidebar-height",s.offsetHeight+"px")}).observe(s)})()</script>
+{{- end }}
+</div>
+{{- end }}
+{{ $below | safeHTML }}
+</div>
+</div>
+{{- $posts := where site.RegularPages "Params.entry" "post" -}}
+{{- with first 3 (where (where $posts "Permalink" "ne" .Permalink) "Params.category" "intersect" (.Params.category | default slice)).ByDate.Reverse }}
+<div class="t-single-related-posts-container"><div class="t-related-posts-title-section"><h2 class="t-related-posts-title"> Related Posts </h2></div><div class="t-related-posts-wrapper">
+{{- range $i, $r := . }}
+{{ partial "related-card.html" (dict "p" $r "i" $i) }}
+{{- end }}
+</div></div>
+{{- end }}
+</article>
+{{- $prev := false }}{{ $next := false }}{{ $seen := false -}}
+{{- range $posts.ByDate }}{{ if eq .Permalink $p.Permalink }}{{ $seen = true }}{{ else if not $seen }}{{ $prev = . }}{{ else if not $next }}{{ $next = . }}{{ end }}{{ end }}
+<nav class="post-navigation" aria-label="Posts"><div class="nav-links">{{ with $prev }}<div class="nav-previous"><a title="{{ .Title }}" href="{{ .RelPermalink }}" rel="prev"><span class="t-left-arrow" aria-hidden="true">&larr;</span> Previous Post</a></div>{{ end }}{{ with $next }}<div class="nav-next"><a title="{{ .Title }}" href="{{ .RelPermalink }}" rel="next">Next Post <span class="t-right-arrow" aria-hidden="true">&rarr;</span></a></div>{{ end }}</div></nav>
+</main>
+</div>
+</div>
+</div>
+{{ end }}

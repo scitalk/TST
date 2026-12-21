@@ -1,0 +1,8 @@
+{{- /* True when a page belongs in the XML sitemap. Migrated pages follow the live sitemap (`sitemap_live`);
+       pages added later are included unless they are redirects, unlisted or noindex. */ -}}
+{{- $in := false -}}
+{{- if .Params.sitemap_live }}{{ $in = true -}}
+{{- else if or .Params.body_class .Params.baked }}{{ $in = false -}}
+{{- else if and (ne .Type "redirect") (not .Params.sitemap_exclude) }}{{ $in = true }}{{ end -}}
+{{- range .Params.seo }}{{ with .meta }}{{ if and (eq (index . "name") "robots") (in (index . "content") "noindex") }}{{ $in = false }}{{ end }}{{ end }}{{ end -}}
+{{- return $in -}}

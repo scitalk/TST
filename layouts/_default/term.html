@@ -1,0 +1,23 @@
+{{ define "main" }}
+{{- $d := .Params -}}
+{{- if $d.archive_static }}{{ $d.archive_static | safeHTML }}{{ else -}}
+{{- $p := .Paginator -}}
+{{- $open := $d.archive_open -}}
+{{- if gt $p.PageNumber 1 -}}
+{{- $open = replaceRE `<span class="breadcrumb_last" aria-current="page">([^<]*)</span>` (printf `<span><a href="%s">$1</a></span> ≫ <span class="breadcrumb_last" aria-current="page">Page %d</span>` .RelPermalink $p.PageNumber) $open 1 -}}
+{{- end -}}
+{{- $open | safeHTML -}}
+{{- /* Loading hints by image position: 1st image fetchpriority=high, 4th onwards lazy. */ -}}
+{{- $img := 0 -}}
+{{- range $p.Pages -}}
+{{- $c := "" }}{{ with .Params.card }}{{ $c = . }}{{ else }}{{ $c = partial "card.html" . }}{{ end -}}
+{{- if findRE `<img ` $c 1 -}}
+{{- $img = add $img 1 -}}
+{{- if eq $img 1 }}{{ $c = replace $c `decoding="async"` `decoding="async" fetchpriority="high"` 1 -}}
+{{- else if ge $img 4 }}{{ $c = replace $c `decoding="async"` `decoding="async" loading="lazy"` 1 }}{{ $c = replace $c `sizes="` `sizes="auto, ` 1 }}{{ end -}}
+{{- end -}}
+{{ $c | safeHTML }}
+{{ end -}}
+{{- replace $d.archive_close "@@PAGINATION@@" (partial "pagination.html" $p) | safeHTML -}}
+{{- end -}}
+{{ end }}

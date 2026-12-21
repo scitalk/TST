@@ -1,0 +1,16 @@
+{{- $sets := slice
+  (dict "f" "post-sitemap.xml" "p" (where site.RegularPages "Params.entry" "post"))
+  (dict "f" "page-sitemap.xml" "p" ((slice site.Home) | append (where site.RegularPages "Params.entry" "page")))
+  (dict "f" "category-sitemap.xml" "p" (partial "xml/terms.html" "category"))
+  (dict "f" "guest_names-sitemap.xml" "p" (partial "xml/terms.html" "guest-name"))
+  (dict "f" "author-sitemap.xml" "p" (partial "xml/terms.html" "author")) -}}
+{{ `<?xml version="1.0" encoding="UTF-8"?>` | safeHTML }}
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{{- range $sets }}{{ $max := "" }}{{ range .p }}{{ if partial "xml/in-sitemap.html" . }}{{ $lm := "" }}{{ with .Params.sitemap_live }}{{ $lm = .lastmod }}{{ else }}{{ $lm = .Lastmod.UTC.Format "2006-01-02T15:04:05+00:00" }}{{ end }}{{ if gt $lm $max }}{{ $max = $lm }}{{ end }}{{ end }}{{ end }}{{ if $max }}
+	<sitemap>
+		<loc>{{ absURL .f }}</loc>
+		<lastmod>{{ $max | safeHTML }}</lastmod>
+	</sitemap>
+{{- end }}{{ end }}
+</sitemapindex>
+

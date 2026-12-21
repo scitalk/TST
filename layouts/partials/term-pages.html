@@ -1,0 +1,5 @@
+{{- /* Posts listed on a term archive, newest first. Category archives include child categories.
+       site.RegularPages is used (not .Pages) so posts that are listed but have no page of their own are included. */ -}}
+{{- $inc := .Params.includes | default (slice .Data.Term) -}}
+{{- $res := where site.RegularPages (printf "Params.%s" .Data.Plural) "intersect" $inc -}}
+{{- return (where $res "Params.entry" "post").ByDate.Reverse -}}

@@ -1,0 +1,16 @@
+{{- /* One sitemap <url> entry. Live values (lastmod, images) are kept in `sitemap_live`; new pages use Hugo's dates and content images. */ -}}
+{{- $p := . -}}
+{{- $lm := "" }}{{ $imgs := slice -}}
+{{- with $p.Params.sitemap_live }}{{ $lm = .lastmod }}{{ $imgs = .images | default slice }}{{ else -}}
+{{- $lm = $p.Lastmod.UTC.Format "2006-01-02T15:04:05+00:00" -}}
+{{- range findRESubmatch `<img[^>]+src="(/images/[^"]+)"` (string $p.Content) }}{{ $imgs = $imgs | append (absURL (index . 1)) }}{{ end -}}
+{{- end }}
+	<url>
+		<loc>{{ with $p.Params.url }}{{ absURL . }}{{ else }}{{ $p.Permalink }}{{ end }}</loc>
+		<lastmod>{{ $lm | safeHTML }}</lastmod>
+{{- range $imgs }}
+		<image:image>
+			<image:loc>{{ . }}</image:loc>
+		</image:image>
+{{- end }}
+	</url>

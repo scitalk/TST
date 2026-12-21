@@ -1,0 +1,524 @@
+---
+title: "How to Automate Event Registration with Stripe, Make.com and MailerLite: A Step-by-Step Guide"
+date: "2026-04-01T14:53:59+00:00"
+lastmod: "2026-05-08T14:11:01+00:00"
+url: "/ai-academy/event-registration-automation-stripe-make-mailerlite/"
+legacy_id: 17762
+entry: "post"
+category: ["ai-academy", "ai-integration-use-cases", "blog-perspectives", "news"]
+author: ["pranoti-kshirsagar"]
+css: ["layout-3", "blocks-8", "pages/academy-event-registration-automation-stripe-make-mailerlite"]
+seo: 
+  - "title": "How to Automate Event Registration with Stripe, Make.com and MailerLite: A Step-by-Step Guide | The Science Talk"
+  - "link": 
+      "rel": "canonical"
+      "href": "https://thesciencetalk.com/ai-academy/event-registration-automation-stripe-make-mailerlite/"
+  - "meta": 
+      "property": "og:locale"
+      "content": "en_US"
+  - "meta": 
+      "property": "og:type"
+      "content": "article"
+  - "meta": 
+      "property": "og:title"
+      "content": "How to Automate Event Registration with Stripe, Make.com and MailerLite: A Step-by-Step Guide"
+  - "meta": 
+      "property": "og:description"
+      "content": "This tutorial shows how to automate event registration using Stripe, Make and MailerLite — saving hours of manual admin for every event you run."
+  - "meta": 
+      "property": "og:url"
+      "content": "https://thesciencetalk.com/ai-academy/event-registration-automation-stripe-make-mailerlite/"
+  - "meta": 
+      "property": "og:site_name"
+      "content": "The Science Talk"
+  - "meta": 
+      "property": "article:published_time"
+      "content": "2026-04-01T14:53:59+00:00"
+  - "meta": 
+      "property": "article:modified_time"
+      "content": "2026-05-08T14:11:01+00:00"
+  - "meta": 
+      "property": "og:image"
+      "content": "https://thesciencetalk.com/images/2026/04/automation-workflow-event-registrationmake-com.webp"
+  - "meta": 
+      "property": "og:image:width"
+      "content": "1200"
+  - "meta": 
+      "property": "og:image:height"
+      "content": "1200"
+  - "meta": 
+      "property": "og:image:type"
+      "content": "image/png"
+  - "meta": 
+      "name": "author"
+      "content": "Dr. Pranoti Kshirsagar"
+  - "meta": 
+      "name": "twitter:label1"
+      "content": "Written by"
+  - "meta": 
+      "name": "twitter:data1"
+      "content": "Dr. Pranoti Kshirsagar"
+  - "meta": 
+      "name": "twitter:label2"
+      "content": "Est. reading time"
+  - "meta": 
+      "name": "twitter:data2"
+      "content": "7 minutes"
+  - "schema": "{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"Article\",\"@id\":\"https:\\/\\/thesciencetalk.com\\/ai-academy\\/event-registration-automation-stripe-make-mailerlite\\/#article\",\"isPartOf\":{\"@id\":\"https:\\/\\/thesciencetalk.com\\/ai-academy\\/event-registration-automation-stripe-make-mailerlite\\/\"},\"author\":{\"name\":\"Dr. Pranoti Kshirsagar\",\"@id\":\"https:\\/\\/thesciencetalk.com\\/#\\/schema\\/person\\/7f2c7f375ed55075f0c5f114d070cc4a\"},\"headline\":\"How to Automate Event Registration with Stripe, Make.com and MailerLite: A Step-by-Step Guide\",\"datePublished\":\"2026-04-01T14:53:59+00:00\",\"dateModified\":\"2026-05-08T14:11:01+00:00\",\"mainEntityOfPage\":{\"@id\":\"https:\\/\\/thesciencetalk.com\\/ai-academy\\/event-registration-automation-stripe-make-mailerlite\\/\"},\"wordCount\":1511,\"publisher\":{\"@id\":\"https:\\/\\/thesciencetalk.com\\/#organization\"},\"image\":{\"@id\":\"https:\\/\\/thesciencetalk.com\\/ai-academy\\/event-registration-automation-stripe-make-mailerlite\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/thesciencetalk.com\\/images\\/2026\\/04\\/automation-workflow-event-registrationmake-com.webp\",\"articleSection\":[\"AI Academy\",\"AI Integration Use Cases\",\"Blog\",\"News\"],\"inLanguage\":\"en-US\"},{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/thesciencetalk.com\\/ai-academy\\/event-registration-automation-stripe-make-mailerlite\\/\",\"url\":\"https:\\/\\/thesciencetalk.com\\/ai-academy\\/event-registration-automation-stripe-make-mailerlite\\/\",\"name\":\"How to Automate Event Registration with Stripe, Make.com and MailerLite: A Step-by-Step Guide | The Science Talk\",\"isPartOf\":{\"@id\":\"https:\\/\\/thesciencetalk.com\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/thesciencetalk.com\\/ai-academy\\/event-registration-automation-stripe-make-mailerlite\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/thesciencetalk.com\\/ai-academy\\/event-registration-automation-stripe-make-mailerlite\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/thesciencetalk.com\\/images\\/2026\\/04\\/automation-workflow-event-registrationmake-com.webp\",\"datePublished\":\"2026-04-01T14:53:59+00:00\",\"dateModified\":\"2026-05-08T14:11:01+00:00\",\"breadcrumb\":{\"@id\":\"https:\\/\\/thesciencetalk.com\\/ai-academy\\/event-registration-automation-stripe-make-mailerlite\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/thesciencetalk.com\\/ai-academy\\/event-registration-automation-stripe-make-mailerlite\\/\"]}]},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/thesciencetalk.com\\/ai-academy\\/event-registration-automation-stripe-make-mailerlite\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"The Science Talk\",\"item\":\"https:\\/\\/thesciencetalk.com\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"How to Automate Event Registration with Stripe, Make.com and MailerLite: A Step-by-Step Guide\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/thesciencetalk.com\\/#website\",\"url\":\"https:\\/\\/thesciencetalk.com\\/\",\"name\":\"The Science Talk\",\"description\":\"Professional Scientific Communication\",\"publisher\":{\"@id\":\"https:\\/\\/thesciencetalk.com\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/thesciencetalk.com\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/thesciencetalk.com\\/#organization\",\"name\":\"The Science Talk\",\"url\":\"https:\\/\\/thesciencetalk.com\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/thesciencetalk.com\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/thesciencetalk.com\\/images\\/2024\\/05\\/science-talk-logo-high-resolution-2.webp\",\"contentUrl\":\"https:\\/\\/thesciencetalk.com\\/images\\/2024\\/05\\/science-talk-logo-high-resolution-2.webp\",\"width\":1498,\"height\":1498,\"caption\":\"The Science Talk\"},\"image\":{\"@id\":\"https:\\/\\/thesciencetalk.com\\/#\\/schema\\/logo\\/image\\/\"},\"sameAs\":[\"https:\\/\\/www.instagram.com\\/thescience_talk\\/\",\"https:\\/\\/www.tiktok.com\\/@the_sciencetalk\",\"https:\\/\\/bsky.app\\/profile\\/thesciencetalk.bsky.social\",\"https:\\/\\/www.linkedin.com\\/company\\/the-science-talk\\/?viewAsMember=true\",\"https:\\/\\/www.youtube.com\\/channel\\/UCDtRE-aG-90H6FalLYaAiaQ\"],\"description\":\"We help scientists and innovation-driven companies turn complex ideas into content that connects. Podcast. Strategy. Branding. Done right, and done for you.\",\"email\":\"contact@thesciencetalk.com\",\"legalName\":\"The Science Talk\",\"foundingDate\":\"2018-01-16\",\"vatID\":\"DE359834762\",\"numberOfEmployees\":{\"@type\":\"QuantitativeValue\",\"minValue\":\"1\",\"maxValue\":\"10\"},\"publishingPrinciples\":\"https:\\/\\/thesciencetalk.com\\/about-the-science-talk\\/\",\"ownershipFundingInfo\":\"https:\\/\\/thesciencetalk.com\\/about-the-science-talk\\/\",\"actionableFeedbackPolicy\":\"https:\\/\\/thesciencetalk.com\\/contact-us\\/\"},{\"@type\":\"Person\",\"@id\":\"https:\\/\\/thesciencetalk.com\\/#\\/schema\\/person\\/7f2c7f375ed55075f0c5f114d070cc4a\",\"name\":\"Dr. Pranoti Kshirsagar\",\"image\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/2408dd7f27eff38cb31dc0a9252e08663a9544b766f733d3376f1cf18afb3cb2?s=96&d=mm&r=g\",\"url\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/2408dd7f27eff38cb31dc0a9252e08663a9544b766f733d3376f1cf18afb3cb2?s=96&d=mm&r=g\",\"contentUrl\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/2408dd7f27eff38cb31dc0a9252e08663a9544b766f733d3376f1cf18afb3cb2?s=96&d=mm&r=g\",\"caption\":\"Dr. Pranoti Kshirsagar\"},\"sameAs\":[\"https:\\/\\/pranoti.thesciencetalk.com\\/about\\/\",\"https:\\/\\/www.linkedin.com\\/in\\/pranoti-kshirsagar\\/\"],\"honorificSuffix\":\"PhD\",\"award\":[\"IOP Award for Innovation Public Engagement and Science Communication\"],\"knowsAbout\":[\"AI automation\",\"AI integration\",\"grant proposal writing\",\"podcast productions\",\"European research and innovation funding\"],\"knowsLanguage\":[\"English\",\"Marathi\",\"Hindi\"],\"url\":\"https:\\/\\/thesciencetalk.com\\/author\\/pranoti-kshirsagar\\/\"}]}"
+page_type: "Blog"
+body_class: "single single-post embed-responsive m-menu-primary t-desktop t-plain-container t-no-sidebar t-single-post t-hfb-header"
+card: "<article\nclass=\"post has-post-thumbnail hentry t-grid-common-col t-full-width t-article-post remove-featured-img-padding\" itemtype=\"https://schema.org/CreativeWork\" itemscope=\"itemscope\">\n\t\t<div class=\"blog-layout-4 t-article-inner\">\n\t<div class=\"post-content t-grid-common-col\" >\n\t\t<div class=\"t-blog-featured-section post-thumb\"><div class=\"post-thumb-img-content post-thumb\"><a href=\"/ai-academy/event-registration-automation-stripe-make-mailerlite/\" aria-label=\"Read: How to Automate Event Registration with Stripe, Make.com and MailerLite: A Step-by-Step Guide\" ><img width=\"1000\" height=\"1000\" src=\"/images/2026/04/automation-workflow-event-registrationmake-com.webp\" class=\"w-post-image\" alt=\"\" itemprop=\"image\" decoding=\"async\" /></a></div></div><h2 class=\"entry-title\" itemprop=\"headline\"><a href=\"/ai-academy/event-registration-automation-stripe-make-mailerlite/\" rel=\"bookmark\">How to Automate Event Registration with Stripe, Make.com and MailerLite: A Step-by-Step Guide</a></h2>\t\t<header class=\"entry-header t-blog-meta-container\">\n\t\t\t<div class=\"entry-meta\"><span class=\"cat-links\"><a href=\"/category/ai-academy/\" rel=\"category tag\">AI Academy</a>, <a href=\"/category/news/ai-integration-use-cases/\" rel=\"category tag\">AI Integration Use Cases</a>, <a href=\"/category/news/blog-perspectives/\" rel=\"category tag\">Blog</a>, <a href=\"/category/news/\" rel=\"category tag\">News</a></span> | <span class=\"posted-on\"><span class=\"published\" itemprop=\"datePublished\"> April 1, 2026 </span></span></div>\t\t</header>\n\t\t<p class=\"read-more\"> <a href=\"/ai-academy/event-registration-automation-stripe-make-mailerlite/\"> <span class=\"screen-reader-text\">How to Automate Event Registration with Stripe, Make.com and MailerLite: A Step-by-Step Guide</span> Read More »</a></p>\t\t<div class=\"entry-content clear\"\n\t\titemprop=\"text\"\t\t>\n\t\t\t\t\t</div>\n\t</div>\n</div> \n\t</article>"
+featured_image: "/images/2026/04/automation-workflow-event-registrationmake-com.webp"
+baked: true
+sitemap_live: 
+  "lastmod": "2026-05-08T14:11:01+00:00"
+  "images": ["https://thesciencetalk.com/images/2026/04/automation-workflow-event-registrationmake-com.webp"]
+---
+<div id="content" class="site-content">
+		<div class="t-container">
+		
+
+	<div id="primary" class="content-area primary">
+
+		
+					<main id="main" class="site-main">
+				
+
+<article
+class="post hentry t-article-single" itemtype="https://schema.org/CreativeWork" itemscope="itemscope">
+
+		<div class="t-breadcrumbs-wrapper">
+		<div class="t-breadcrumbs-inner">
+			<div id="t-breadcrumbs-seo" ><span><span><a href="/">The Science Talk</a></span> ≫ <span class="breadcrumb_last" aria-current="page">How to Automate Event Registration with Stripe, Make.com and MailerLite: A Step-by-Step Guide</span></span></div>		</div>
+	</div>
+	
+	
+<div class="t-no-thumb">
+
+	
+	
+		<header class="entry-header t-no-thumbnail">
+
+			
+			<h1 class="entry-title" itemprop="headline">How to Automate Event Registration with Stripe, Make.com and MailerLite: A Step-by-Step Guide</h1><div class="entry-meta">By <span class="author" itemtype="https://schema.org/Person" itemscope="itemscope" itemprop="author">			<a title="View all posts by Dr. Pranoti Kshirsagar"
+				href="/author/pranoti-kshirsagar/" rel="author"
+				class="url fn n" itemprop="url"				>
+				<span itemprop="name"				>
+				Dr. Pranoti Kshirsagar			</span>
+			</a>
+		</span>
+
+		 / <span class="posted-on"><span class="published" itemprop="datePublished"> April 1, 2026 </span></span></div>
+			
+		</header>
+
+	
+	
+	<div class="entry-content clear"
+	data-t-blocks-layout="true" itemprop="text"	>
+
+		
+		
+<div class="b-columns is-layout-flex b-columns-is-layout-flex lay-core-columns-is-layout-7387b849">
+<div class="b-column is-layout-flow" style="flex-basis:70%">
+<div style="background:#1d2c49;border-radius:10px;padding:1.25rem 1.5rem;margin-bottom:1.5rem">
+  <p style="margin:0 0 0.5rem 0;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.12em;color:rgba(255,255,255,0.6);font-weight:700">Tech stack this works for</p>
+  <div style="display:flex;flex-wrap:wrap;gap:0.4rem">
+    <span style="background:rgba(255,87,87,0.25);color:#ff8080;border-radius:4px;padding:0.2rem 0.65rem;font-weight:600;font-size:0.8rem">Stripe</span>
+    <span style="background:rgba(255,87,87,0.25);color:#ff8080;border-radius:4px;padding:0.2rem 0.65rem;font-weight:600;font-size:0.8rem">Make.com</span>
+    <span style="background:rgba(255,87,87,0.25);color:#ff8080;border-radius:4px;padding:0.2rem 0.65rem;font-weight:600;font-size:0.8rem">MailerLite</span>
+  </div>
+</div>
+
+
+
+<p>I run multiple online events every year — paid workshops, webinars, focus sessions, guidance calls. Every single one flows through the same automated registration pipeline I built myself. <strong>No manual emails. No spreadsheet updates. No copy-pasting registrant details.</strong> Just a clean, reliable workflow that runs in the background while I focus on delivering the actual event.</p>
+
+
+
+<p>This post walks you through exactly how I built it — the tools, the logic, and each step — so you can replicate it for your own events. This one is purely the how.</p>
+
+
+
+<h2 class="b-heading" style="color:#333333"><strong>What you&#8217;ll have at the end</strong></h2>
+
+
+
+<p>By the end of this setup, every paid registration will automatically trigger a full onboarding experience — <strong>without you lifting a finger after the initial build</strong>. The moment someone&#8217;s payment clears in Stripe, Make.com catches it, identifies which event they registered for, and tells MailerLite to add them to the right group and fire the correct automation sequence.</p>
+
+
+
+<p>Your registrant gets an onboarding email within seconds of paying. You get the data, the revenue, and none of the admin.</p>
+
+
+
+<h2 class="b-heading" style="color:#333333"><strong>The stack</strong></h2>
+
+
+
+<p>This workflow uses three tools connected in sequence:</p>
+
+
+
+<ul class="b-list">
+<li><strong>Stripe</strong> — payment processing and the trigger point for the entire workflow</li>
+
+
+
+<li><strong>Make.com</strong> (free plan) — the automation layer that connects Stripe to MailerLite</li>
+
+
+
+<li><strong>MailerLite</strong> — subscriber management and automated email sequences</li>
+</ul>
+
+
+
+<p>Make.com sits entirely in the backend. Your registrant never sees it — they move from your landing page to the Stripe checkout to their inbox. The automation runs invisibly in between.</p>
+
+
+
+<h2 class="b-heading" style="color:#333333"><strong>Prerequisites</strong></h2>
+
+
+
+<p>Before you start, make sure you have these in place:</p>
+
+
+
+<ul class="b-list">
+<li><strong>A Stripe account</strong> — with at least one active payment link or product set up</li>
+
+
+
+<li><strong>A Make.com account</strong> — the free plan supports this workflow</li>
+
+
+
+<li><strong>A MailerLite account</strong> — with at least one group and one automation created</li>
+
+
+
+<li><strong>A MailerLite API key</strong> — found in your MailerLite account settings under Integrations</li>
+</ul>
+
+
+
+<div style="background:#f5f5f5;border:1px solid #e0e0e0;border-radius:8px;padding:1rem 1.25rem;margin:0.75rem 0 1.5rem">
+  <p style="margin:0;font-size:0.93rem;color:#444;line-height:1.65">This guide covers the core registration-to-onboarding flow. It does not include cancellation handling, refund webhooks, or multi-currency routing — those are separate workflow extensions you can add once the base scenario is working.</p>
+</div>
+
+
+
+<h2 class="b-heading" style="color:#333333"><strong>The workflow logic</strong></h2>
+
+
+
+<p>The scenario has <strong>2 modules and 1 filter</strong>. Here&#8217;s the full logic before we build it:</p>
+
+
+
+<ul class="b-list">
+<li><strong>Module 1 (Stripe)</strong> — watches for new events</li>
+
+
+
+<li><strong>Filter</strong> — passes only successful payments through</li>
+
+
+
+<li><strong>Router</strong> — directs each registration to the correct MailerLite group based on which event was purchased</li>
+
+
+
+<li><strong>Module 2 (MailerLite)</strong> — creates or updates the subscriber, adds them to the group, and triggers the automation</li>
+</ul>
+
+
+
+<div style="background:#fff8f0;border-left:4px solid #ff5757;border-radius:0 8px 8px 0;padding:1rem 1.25rem;margin:1.25rem 0">
+  <p style="margin:0 0 0.35rem 0;font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#ff5757">WHY THE ROUTER MATTERS</p>
+  <p style="margin:0;font-size:0.95rem;color:#333;line-height:1.65">Without a Router, you&#8217;d need a separate Make.com scenario for every single event. The Router is what makes this setup scalable — once it&#8217;s in place, <strong>adding a new event takes less than five minutes</strong>. You simply add a new route with the new group name.</p>
+</div>
+
+
+
+<h2 class="b-heading" style="color:#333333"><strong>Step-by-step setup</strong></h2>
+
+
+
+<div style="display:flex;align-items:flex-start;gap:1rem;margin:1.5rem 0 0.5rem;padding:1.25rem;background:#fafafa;border-radius:8px;border:1px solid #eee">
+  <div style="background:#ff5757;color:#fff;border-radius:50%;min-width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.85rem;margin-top:1px">1</div>
+  <div>
+    <p style="margin:0 0 0.4rem 0;font-size:1rem;font-weight:700;color:#1d2c49">Set up your Stripe payment link with metadata</p>
+    <p style="margin:0;font-size:0.93rem;color:#444;line-height:1.65">The key to routing registrations to the correct MailerLite group is <strong>Stripe metadata</strong>. In your Stripe dashboard, go to <strong>Payment Links → Create a link</strong>. Under Advanced options, find the <strong>Metadata</strong> section and add: <strong>Key:</strong> <code>Mailerlite_Group</code> / <strong>Value:</strong> the exact name of your MailerLite group (e.g. <code>Your_Event_Name_Month_Year</code>). Do this for every event payment link. The value must match your MailerLite group name exactly — spelling, capitalisation, underscores.</p>
+  </div>
+</div>
+
+
+
+<div style="display:flex;align-items:flex-start;gap:1rem;margin:0.75rem 0 0.5rem;padding:1.25rem;background:#fafafa;border-radius:8px;border:1px solid #eee">
+  <div style="background:#ff5757;color:#fff;border-radius:50%;min-width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.85rem;margin-top:1px">2</div>
+  <div>
+    <p style="margin:0 0 0.4rem 0;font-size:1rem;font-weight:700;color:#1d2c49">Create your MailerLite group and automation</p>
+    <p style="margin:0;font-size:0.93rem;color:#444;line-height:1.65">In MailerLite, go to <strong>Subscribers → Groups → Add Group</strong>. Name it to match exactly what you put in your Stripe metadata. Then build your automation: go to <strong>Automations → Create automation</strong>, set the trigger to <strong>&#8220;When subscriber is added to a group&#8221;</strong>, and select your new group. <strong>Activate the automation before you go live</strong> — Make.com will add the subscriber correctly, but the automation only fires if it&#8217;s active at the moment they&#8217;re added.</p>
+  </div>
+</div>
+
+
+
+<div style="display:flex;align-items:flex-start;gap:1rem;margin:0.75rem 0 0.5rem;padding:1.25rem;background:#fafafa;border-radius:8px;border:1px solid #eee">
+  <div style="background:#ff5757;color:#fff;border-radius:50%;min-width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.85rem;margin-top:1px">3</div>
+  <div>
+    <p style="margin:0 0 0.4rem 0;font-size:1rem;font-weight:700;color:#1d2c49">Create the Make.com scenario</p>
+    <p style="margin:0;font-size:0.93rem;color:#444;line-height:1.65">Log into Make.com and click <strong>Create a new scenario</strong>. Add Module 1 — search for Stripe and select <strong>Watch Events</strong>. Connect your Stripe account and set the event type to <strong>Payment Intent</strong>. Make.com will generate a webhook URL — copy it. Then go to your <strong>Stripe dashboard → Developers → Webhooks → Add endpoint</strong>, paste the URL, and select <strong>payment_intent.succeeded</strong> as the event to listen to.</p>
+  </div>
+</div>
+
+
+
+<div style="display:flex;align-items:flex-start;gap:1rem;margin:0.75rem 0 0.5rem;padding:1.25rem;background:#fafafa;border-radius:8px;border:1px solid #eee">
+  <div style="background:#ff5757;color:#fff;border-radius:50%;min-width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.85rem;margin-top:1px">4</div>
+  <div>
+    <p style="margin:0 0 0.4rem 0;font-size:1rem;font-weight:700;color:#1d2c49">Add the filter</p>
+    <p style="margin:0;font-size:0.93rem;color:#444;line-height:1.65">Between Module 1 and Module 2, click the small circle on the connection line to <strong>add a filter</strong>. Set two conditions using the token picker (always pick from the dropdown — never type manually): <strong>Condition 1:</strong> <code>data → object → payment_status</code> equals <code>paid</code>. <strong>Condition 2:</strong> <code>data → object → metadata → Mailerlite_Group</code> exists. Set both with <strong>AND logic</strong>.</p>
+  </div>
+</div>
+
+
+
+<div style="background:#eef2ff;border-radius:8px;padding:0.9rem 1.25rem;margin:0.75rem 0 1.5rem">
+  <p style="margin:0;font-size:0.9rem;color:#1d2c49;line-height:1.65">💡 <strong>Token picker tip.</strong> Make.com flattens Stripe&#8217;s data structure visually. Manually typed field paths often reference the wrong context and silently fail. Always navigate through the dropdown — it takes 30 extra seconds and saves hours of debugging.</p>
+</div>
+
+
+
+<div style="display:flex;align-items:flex-start;gap:1rem;margin:0.75rem 0 0.5rem;padding:1.25rem;background:#fafafa;border-radius:8px;border:1px solid #eee">
+  <div style="background:#ff5757;color:#fff;border-radius:50%;min-width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.85rem;margin-top:1px">5</div>
+  <div>
+    <p style="margin:0 0 0.4rem 0;font-size:1rem;font-weight:700;color:#1d2c49">Add the Router</p>
+    <p style="margin:0;font-size:0.93rem;color:#444;line-height:1.65">After the filter, add a <strong>Router</strong> module. For each Route, set a filter: left side = <code>metadata → Mailerlite_Group</code>, operator = Equal to, right side = the group name for that route. When you add a new event in the future, you simply <strong>add a new Route</strong> to this Router. The rest of the scenario stays untouched.</p>
+  </div>
+</div>
+
+
+
+<div style="display:flex;align-items:flex-start;gap:1rem;margin:0.75rem 0 0.5rem;padding:1.25rem;background:#fafafa;border-radius:8px;border:1px solid #eee">
+  <div style="background:#ff5757;color:#fff;border-radius:50%;min-width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.85rem;margin-top:1px">6</div>
+  <div>
+    <p style="margin:0 0 0.4rem 0;font-size:1rem;font-weight:700;color:#1d2c49">Add Module 2 — MailerLite: create or update subscriber</p>
+    <p style="margin:0;font-size:0.93rem;color:#444;line-height:1.65">At the end of each Route, add a <strong>MailerLite Classic: Create or Update Subscriber</strong> module. Connect your MailerLite account via API key and map the fields: <strong>Email</strong> → <code>receipt_email</code>, <strong>Name</strong> → <code>shipping → name</code>, <strong>Group</strong> → select from dropdown, <strong>Autoresponders</strong> → <strong>Yes</strong>, <strong>Resubscribe</strong> → <strong>No</strong>.</p>
+  </div>
+</div>
+
+
+
+<div style="background:#fff8f0;border-left:4px solid #ff5757;border-radius:0 8px 8px 0;padding:1rem 1.25rem;margin:1.25rem 0">
+  <p style="margin:0 0 0.35rem 0;font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#ff5757">CRITICAL SETTING</p>
+  <p style="margin:0;font-size:0.95rem;color:#333;line-height:1.65"><strong>Autoresponders: Yes</strong> is the single most important setting in this entire workflow. Without it, the subscriber gets added to the group but the automation does not fire. The onboarding email never sends. Double-check this before you test.</p>
+</div>
+
+
+
+<div style="display:flex;align-items:flex-start;gap:1rem;margin:0.75rem 0 0.5rem;padding:1.25rem;background:#fafafa;border-radius:8px;border:1px solid #eee">
+  <div style="background:#ff5757;color:#fff;border-radius:50%;min-width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.85rem;margin-top:1px">7</div>
+  <div>
+    <p style="margin:0 0 0.4rem 0;font-size:1rem;font-weight:700;color:#1d2c49">Test the full flow</p>
+    <p style="margin:0;font-size:0.93rem;color:#444;line-height:1.65">Click <strong>Run once</strong> in Make.com, then make a test payment via your Stripe payment link using a test card (no real charge). Watch each module show a green tick. Check MailerLite — the test subscriber should appear in the correct group with the automation active. If the filter blocks the event, confirm your Stripe metadata key is spelled exactly as <code>Mailerlite_Group</code> and the group name matches precisely.</p>
+  </div>
+</div>
+
+
+
+<div style="display:flex;align-items:flex-start;gap:1rem;margin:0.75rem 0 0.5rem;padding:1.25rem;background:#fafafa;border-radius:8px;border:1px solid #eee">
+  <div style="background:#ff5757;color:#fff;border-radius:50%;min-width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.85rem;margin-top:1px">8</div>
+  <div>
+    <p style="margin:0 0 0.4rem 0;font-size:1rem;font-weight:700;color:#1d2c49">Activate the scenario</p>
+    <p style="margin:0;font-size:0.93rem;color:#444;line-height:1.65">Once the test passes, <strong>toggle the scenario to ON</strong> using the switch at the bottom left of the scenario editor. Make.com will now watch for Stripe events continuously — no action required from you. Every paid registration triggers the full flow automatically from this point forward.</p>
+  </div>
+</div>
+
+
+
+<h2 class="b-heading" style="color:#333333"><strong>What you can do now</strong></h2>
+
+
+
+<p>With this workflow active, you can:</p>
+
+
+
+<ul class="b-list">
+<li>Add a new event in under five minutes — create the Stripe link with new metadata, create the MailerLite group and automation, add a Route in Make.com</li>
+
+
+
+<li>Run multiple events simultaneously with zero extra admin — each Router route handles its own group independently</li>
+
+
+
+<li>Track conversion data directly in Stripe — see payment volume, drop-off at checkout, and revenue per event</li>
+
+
+
+<li>Personalise every onboarding sequence per event — each MailerLite automation is independent and fully customisable</li>
+
+
+
+<li>Resubscribe returning registrants safely — the Resubscribe: No setting prevents duplicate sequences without losing the subscriber record</li>
+</ul>
+
+
+
+<h2 class="b-heading" style="color:#333333"><strong>Troubleshooting</strong></h2>
+
+
+
+<div style="background:#eef2ff;border-radius:8px;padding:0.9rem 1.25rem;margin:0 0 1rem">
+  <p style="margin:0 0 0.35rem 0;font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#1d2c49">FILTER BLOCKING ALL EVENTS</p>
+  <p style="margin:0;font-size:0.9rem;color:#444;line-height:1.65">Almost always caused by incorrect token mapping. Delete both filter conditions and re-add them fresh by navigating through the token picker: <code>Stripe → Raw Webhook Data → data → object → payment_status</code>. Never type paths manually.</p>
+</div>
+
+
+
+<div style="background:#eef2ff;border-radius:8px;padding:0.9rem 1.25rem;margin:0 0 1rem">
+  <p style="margin:0 0 0.35rem 0;font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#1d2c49">SUBSCRIBER ADDED BUT AUTOMATION DOESN’T FIRE</p>
+  <p style="margin:0;font-size:0.9rem;color:#444;line-height:1.65">Check two things: confirm <strong>Autoresponders is set to Yes</strong> in the MailerLite module, and confirm the automation is <strong>active</strong> in MailerLite. A paused or draft automation will not trigger even when subscribers are added correctly.</p>
+</div>
+
+
+
+<div style="background:#eef2ff;border-radius:8px;padding:0.9rem 1.25rem;margin:0 0 1rem">
+  <p style="margin:0 0 0.35rem 0;font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#1d2c49">WRONG GROUP RECEIVING THE REGISTRATION</p>
+  <p style="margin:0;font-size:0.9rem;color:#444;line-height:1.65">The Stripe metadata value and the MailerLite group name must be <strong>identical</strong> — same capitalisation, same underscores, no spaces. A mismatch means the Router filter lets the event through to the wrong route or no route at all.</p>
+</div>
+
+
+
+<div style="background:#eef2ff;border-radius:8px;padding:0.9rem 1.25rem;margin:0 0 1.5rem">
+  <p style="margin:0 0 0.35rem 0;font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#1d2c49">HOW TO CHECK MAKE.COM LOGS</p>
+  <p style="margin:0;font-size:0.9rem;color:#444;line-height:1.65">In your scenario, click <strong>History</strong> in the left panel. Each run shows a full trace — which modules processed, what data passed through, and where it stopped. <strong>Always check the logs before changing your scenario config</strong> — the error message tells you exactly what went wrong.</p>
+</div>
+
+
+
+<h2 class="b-heading" style="color:#333333"><strong>Going further with Claude Desktop and MCP</strong></h2>
+
+
+
+<p>This workflow is one piece of a broader automation setup I run for my consultancy. If you&#8217;re exploring how to connect AI tools directly to your working systems, my guides on <a href="/news/blog-perspectives/connect-wordpress-claude-desktop-mcp-guide/" target="_blank" rel="noopener">connecting Claude Desktop to WordPress via MCP</a> and <a href="/ai-academy/connect-claude-desktop-google-sheets-mcp-guide/" target="_blank" rel="noopener">connecting Claude Desktop to Google Sheets</a> show how I&#8217;ve extended the same principle — own your workflow, connect your tools, eliminate the manual steps.</p>
+
+
+
+<p>If you&#8217;re a researcher or scientist-founder looking to build smarter systems around your work, <a href="/ai-for-scientists-compliant-ethical-powerful/" target="_blank" rel="noopener">explore our AI for Scientists resources</a> — practical, compliance-aware, and built for the European research context.</p>
+</div>
+
+
+
+<div class="b-column is-layout-flow" style="flex-basis:30%;position:sticky;top:2rem;align-self:flex-start">
+
+<div class="b-group has-background is-layout-constrained lay-core-group-is-layout-453df6f9 b-group-is-layout-constrained" style="border-top:3px solid #EADBC4;background-color:#f9f7f4;padding-top:1.25rem;padding-right:1.25rem;padding-bottom:1.25rem;padding-left:1.25rem">
+
+
+<p><em>For a practitioner&#8217;s breakdown of this exact workflow with annotated screenshots, see the <a href="https://pranoti.thesciencetalk.com/ai-guides/event-registration-automation-stripe-make-mailerlite/" target="_blank" rel="noopener noreferrer">step-by-step guide to automating event registration with Stripe, Make.com and MailerLite</a> by Dr. Pranoti Kshirsagar.</em></p>
+
+
+
+<h3 class="b-heading" style="color:#888888;margin-top:0;margin-bottom:0.6rem;font-size:0.8rem;font-weight:600;text-transform:uppercase;letter-spacing:0.05em">You might be interested in</h3>
+
+
+<p style="margin-top:0;margin-bottom:0;padding-bottom:0.4rem;font-size:0.78rem"><a href="/news/blog-perspectives/connect-wordpress-claude-desktop-mcp-guide/" target="_blank" rel="noopener">Connect WordPress to Claude Desktop via MCP</a></p>
+
+
+<p style="margin-top:0;margin-bottom:0;padding-bottom:0.4rem;font-size:0.78rem"><a href="/ai-academy/connect-claude-desktop-google-sheets-mcp-guide/" target="_blank" rel="noopener">Connect Claude Desktop to Google Sheets</a></p>
+
+
+<p style="margin-top:0;margin-bottom:0;padding-bottom:0.4rem;font-size:0.78rem"><a href="/news/notebooklm-cinematic-video-overviews-2026/" target="_blank" rel="noopener">NotebookLM Cinematic Video Overviews: What’s new and is it worth it?</a></p>
+
+
+<p style="margin-top:0;margin-bottom:0;padding-bottom:0;font-size:0.78rem"><a href="/news/blog-perspectives/ai-adoption-scientists/" target="_blank" rel="noopener">Three Stages of AI Adoption Among Scientists</a></p>
+
+</div>
+
+
+<div class="b-group has-background is-layout-constrained lay-core-group-is-layout-a278a0f6 b-group-is-layout-constrained" style="border-top:3px solid #FF5757;background-color:#f9f7f4;padding-top:1.25rem;padding-right:1.25rem;padding-bottom:1.25rem;padding-left:1.25rem;margin-top:1rem">
+
+<h3 class="b-heading" style="color:#888888;margin-top:0;margin-bottom:0.6rem;font-size:0.8rem;font-weight:600;text-transform:uppercase;letter-spacing:0.05em">About The Science Talk</h3>
+
+
+<p style="margin-top:0;margin-bottom:0;font-size:0.78rem">Science communication consultancy helping European researchers, deep-tech startups, and EIC-funded companies communicate their work with clarity and impact. <a href="/about-the-science-talk/" target="_blank" rel="noopener">Learn more →</a></p>
+
+</div>
+
+</div>
+</div>
+
+
+
+<p>This event registration workflow is also documented as a step-by-step <a href="https://pranoti.thesciencetalk.com/ai-guides/event-registration-automation-stripe-make-mailerlite/" target="_blank" rel="noopener">automation guide on Pranoti&#8217;s site</a> — with setup notes and the reasoning behind each design decision.</p>
+
+
+
+<p></p>
+
+
+
+
+
+		
+		
+			</div><!-- /article-body -->
+</div>
+
+	<div class="t-single-related-posts-container"><div class="t-related-posts-title-section"> <h2 class="t-related-posts-title"> Related Posts </h2> </div><div class="t-related-posts-wrapper">						<article class="t-related-post post has-post-thumbnail hentry">
+							<div class="t-related-posts-inner-section">
+								<div class="t-related-post-content">
+									<div class="t-related-post-featured-section post-has-thumb"><div class="post-thumb-img-content post-thumb"><a aria-label="Read more about ERC Consolidator Grant 2027: Everything Mid-Career Researchers Need to Know" href="/services/grants-fundraising/erc-consolidator-grant-2027/"><img width="1000" height="625" src="/images/2026/04/erc-consolidator-grant-guide-mid-career-researchers.webp" class="w-post-image" alt="ERC Consolidator Grant 2026 – guide for mid-career researchers" itemprop="" decoding="async" fetchpriority="high" srcset="/images/2026/04/erc-consolidator-grant-guide-mid-career-researchers-480w.webp 480w, /images/2026/04/erc-consolidator-grant-guide-mid-career-researchers-800w.webp 800w, /images/2026/04/erc-consolidator-grant-guide-mid-career-researchers-1200w.webp 1200w, /images/2026/04/erc-consolidator-grant-guide-mid-career-researchers-1600w.webp 1600w, /images/2026/04/erc-consolidator-grant-guide-mid-career-researchers.webp 1900w" sizes="(max-width: 1000px) 100vw, 1000px" /></a> </div></div>														<header class="entry-header related-entry-header">
+																	<h3 class="t-related-post-title entry-title">
+				<a href="/services/grants-fundraising/erc-consolidator-grant-2027/" target="_self" rel="bookmark noopener noreferrer">ERC Consolidator Grant 2027: Everything Mid-Career Researchers Need to Know</a>
+			</h3>
+		<div class="entry-meta"><span class="cat-links"><a href="/category/news/blog-perspectives/" rel="category tag">Blog</a>, <a href="/category/services/grants-fundraising/" rel="category tag">Grants &amp; Fundraising</a>, <a href="/category/news/" rel="category tag">News</a></span> | <span class="posted-on"><span class="published" itemprop="datePublished"> April 6, 2026 </span></span></div>														</header>
+																						<div class="entry-content clear">
+																			</div>
+								</div>
+							</div>
+						</article>
+											<article class="t-related-post post has-post-thumbnail hentry">
+							<div class="t-related-posts-inner-section">
+								<div class="t-related-post-content">
+									<div class="t-related-post-featured-section post-has-thumb"><div class="post-thumb-img-content post-thumb"><a aria-label="Read more about ERC Advanced Grant 2027: Everything Scientists Need to Know" href="/services/grants-fundraising/erc-advanced-grant-2027-everything-scientists-need-to-know/"><img width="1000" height="625" src="/images/2026/03/erc-advanced-grant-guide-established-research-leaders.webp" class="w-post-image" alt="ERC Advanced Grant 2027 – guide for established research leaders" itemprop="" decoding="async" srcset="/images/2026/03/erc-advanced-grant-guide-established-research-leaders-480w.webp 480w, /images/2026/03/erc-advanced-grant-guide-established-research-leaders-800w.webp 800w, /images/2026/03/erc-advanced-grant-guide-established-research-leaders-1200w.webp 1200w, /images/2026/03/erc-advanced-grant-guide-established-research-leaders.webp 1600w" sizes="(max-width: 1000px) 100vw, 1000px" /></a> </div></div>														<header class="entry-header related-entry-header">
+																	<h3 class="t-related-post-title entry-title">
+				<a href="/services/grants-fundraising/erc-advanced-grant-2027-everything-scientists-need-to-know/" target="_self" rel="bookmark noopener noreferrer">ERC Advanced Grant 2027: Everything Scientists Need to Know</a>
+			</h3>
+		<div class="entry-meta"><span class="cat-links"><a href="/category/news/blog-perspectives/" rel="category tag">Blog</a>, <a href="/category/services/grants-fundraising/" rel="category tag">Grants &amp; Fundraising</a>, <a href="/category/news/" rel="category tag">News</a>, <a href="/category/services/" rel="category tag">Services</a></span> | <span class="posted-on"><span class="published" itemprop="datePublished"> September 10, 2026 </span></span></div>														</header>
+																						<div class="entry-content clear">
+																			</div>
+								</div>
+							</div>
+						</article>
+											<article class="t-related-post post has-post-thumbnail hentry">
+							<div class="t-related-posts-inner-section">
+								<div class="t-related-post-content">
+									<div class="t-related-post-featured-section post-has-thumb"><div class="post-thumb-img-content post-thumb"><a aria-label="Read more about 11 ERC Starting Grant Winners: Under the Microscope Podcast Guests" href="/news/erc-starting-grant-winners-under-the-microscope-podcast/"><img width="1000" height="525" src="/images/2026/08/erc-starting-grantees.webp" class="w-post-image" alt="11 ERC Starting Grant Winners: Under the Microscope Podcast Guests" itemprop="" decoding="async" srcset="/images/2026/08/erc-starting-grantees-480w.webp 480w, /images/2026/08/erc-starting-grantees-800w.webp 800w, /images/2026/08/erc-starting-grantees.webp 1200w" sizes="(max-width: 1000px) 100vw, 1000px" /></a> </div></div>														<header class="entry-header related-entry-header">
+																	<h3 class="t-related-post-title entry-title">
+				<a href="/news/erc-starting-grant-winners-under-the-microscope-podcast/" target="_self" rel="bookmark noopener noreferrer">11 ERC Starting Grant Winners: Under the Microscope Podcast Guests</a>
+			</h3>
+		<div class="entry-meta"><span class="cat-links"><a href="/category/services/grants-fundraising/" rel="category tag">Grants &amp; Fundraising</a>, <a href="/category/news/" rel="category tag">News</a>, <a href="/category/services/" rel="category tag">Services</a></span> | <span class="posted-on"><span class="published" itemprop="datePublished"> August 14, 2026 </span></span></div>														</header>
+																						<div class="entry-content clear">
+																			</div>
+								</div>
+							</div>
+						</article>
+					</div> </div>
+</article>
+
+<nav class="post-navigation" aria-label="Posts">
+				<div class="nav-links"><div class="nav-previous"><a title="NotebookLM Cinematic Video Overviews: What&#039;s new and is it worth it?" href="/news/notebooklm-cinematic-video-overviews-2026/" rel="prev"><span class="t-left-arrow" aria-hidden="true">&larr;</span> Previous Post</a></div><div class="nav-next"><a title="How Europe&#039;s Leading Research Institutes Are Integrating AI — And What It Means for Your Organisation" href="/news/ai-integration-european-research-institutes-2026/" rel="next">Next Post <span class="t-right-arrow" aria-hidden="true">&rarr;</span></a></div></div>
+		</nav>			</main>
+			
+		
+	</div>
+
+
+	</div> 
+	</div>

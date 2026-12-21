@@ -1,0 +1,4 @@
+{{- /* Returns current page number, total pages and the term's first-page URL for paginated archives. */ -}}
+{{- $n := 1 }}{{ $t := 1 -}}
+{{- with .pager }}{{ $n = .PageNumber }}{{ $t = .TotalPages }}{{ end -}}
+{{- return (dict "n" $n "total" $t "base" (.page.Permalink)) -}}

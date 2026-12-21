@@ -1,0 +1,1 @@
+{{- partial "xml/urlset.html" (dict "kinds" (slice "guest-name") "pages" (partial "xml/terms.html" "guest-name")) -}}

@@ -1,0 +1,3 @@
+{{- $links := slice -}}
+{{- range sort (.GetTerms "category") "Title" }}{{ $links = $links | append (printf `<a href="%s" rel="category tag">%s</a>` .RelPermalink (.Title | htmlEscape)) }}{{ end -}}
+{{- with $links }}<span class="cat-links">{{ delimit . ", " | safeHTML }}</span> | {{ end -}}

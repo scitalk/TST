@@ -1,0 +1,7 @@
+.el-1 a:where(:not(.elm-button)){color:var(--p-color--t-global-color-4);}
+.el-2 a:where(:not(.elm-button)){color:var(--p-color--t-global-color-3);}
+.lay-core-buttons-is-layout-b507c051{justify-content:flex-end;}
+.lay-core-columns-is-layout-a067d99b{flex-wrap:nowrap;}
+.lay-core-column-is-layout-8d6f83a1 > *{margin-block-start:0;margin-block-end:0;}
+.lay-core-column-is-layout-8d6f83a1 > * + *{margin-block-start:0;margin-block-end:0;}
+.lay-core-columns-is-layout-7387b849{flex-wrap:nowrap;}

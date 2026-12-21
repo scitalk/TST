@@ -1,0 +1,1 @@
+{{- partial "xml/urlset.html" (dict "kinds" (slice "page") "pages" ((slice site.Home) | append (where site.RegularPages "Params.entry" "page"))) -}}

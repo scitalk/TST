@@ -1,0 +1,78 @@
+{{- /* Layout for posts written after the migration (front matter without `baked: true`).
+       Write the post body as HTML or Markdown; title, byline, related posts and previous/next links are generated. */ -}}
+{{- $p := . -}}
+{{- $author := "Pranoti Kshirsagar" }}{{ $aslug := "thesciencetalk" -}}
+{{- with $p.Params.author }}{{ $aslug = index . 0 }}{{ $author = index site.Params.authors $aslug | default $aslug }}{{ end -}}
+{{- $cls := "post hentry" }}{{ with $p.Params.featured_image }}{{ $cls = "post has-post-thumbnail hentry" }}{{ end -}}
+<div id="content" class="site-content">
+		<div class="t-container">
+		
+
+	<div id="primary" class="content-area primary">
+
+		
+					<main id="main" class="site-main">
+				
+
+<article
+class="{{ $cls }} t-article-single" itemtype="https://schema.org/CreativeWork" itemscope="itemscope">
+
+		<div class="t-breadcrumbs-wrapper">
+		<div class="t-breadcrumbs-inner">
+			<div id="t-breadcrumbs-seo" ><span><span><a href="/">The Science Talk</a></span> ≫ <span class="breadcrumb_last" aria-current="page">{{ $p.Title }}</span></span></div>		</div>
+	</div>
+	
+	
+<div class="{{ if not $p.Params.featured_image }}t-no-thumb {{ end }}single-layout-1">
+
+	
+	
+		<header class="entry-header {{ if not $p.Params.featured_image }}t-no-thumbnail{{ end }}">
+
+			
+			<h1 class="entry-title" itemprop="headline">{{ $p.Title }}</h1><div class="entry-meta">By <span class="posted-by vcard author" itemtype="https://schema.org/Person" itemscope="itemscope" itemprop="author">			<a title="View all posts by {{ $author }}"
+				href="/author/{{ $aslug }}/" rel="author"
+				class="url fn n" itemprop="url"				>
+				<span
+				class="author-name" itemprop="name"				>
+				{{ $author }}			</span>
+			</a>
+		</span>
+
+		 / <span class="posted-on"><span class="published" itemprop="datePublished"> {{ $p.Date.Format site.Params.dateFormat }} </span></span></div>
+			
+		</header>
+
+	
+	
+	<div class="entry-content clear"
+	data-t-blocks-layout="true" itemprop="text"	>
+{{ $p.Content }}
+</div>
+</div>
+
+{{- $posts := where (where site.RegularPages "Params.entry" "post") "Permalink" "ne" $p.Permalink -}}
+{{- $related := first 3 (where $posts "Params.category" "intersect" ($p.Params.category | default slice)).ByDate.Reverse -}}
+{{- with $related }}
+
+	<div class="t-single-related-posts-container"><div class="t-related-posts-title-section"> <h2 class="t-related-posts-title"> Related Posts </h2> </div><div class="t-related-posts-wrapper">
+{{- range $i, $r := . }}
+{{ partial "related-card.html" (dict "p" $r "i" $i) }}
+{{- end }}
+	</div> </div>
+{{- end }}
+</article>
+{{- $all := (where site.RegularPages "Params.entry" "post").ByDate -}}
+{{- $prev := false }}{{ $next := false -}}
+{{- range $i, $x := $all }}{{ if eq $x.Permalink $p.Permalink }}{{ if gt $i 0 }}{{ $prev = index $all (sub $i 1) }}{{ end }}{{ if lt (add $i 1) (len $all) }}{{ $next = index $all (add $i 1) }}{{ end }}{{ end }}{{ end }}
+
+<nav class="post-navigation" aria-label="Posts">
+				<div class="nav-links">{{ with $prev }}<div class="nav-previous"><a title="{{ .Title }}" href="{{ .RelPermalink }}" rel="prev"><span class="t-left-arrow" aria-hidden="true">&larr;</span> Previous Post</a></div>{{ end }}{{ with $next }}<div class="nav-next"><a title="{{ .Title }}" href="{{ .RelPermalink }}" rel="next">Next Post <span class="t-right-arrow" aria-hidden="true">&rarr;</span></a></div>{{ end }}</div>
+		</nav>			</main>
+			
+		
+	</div>
+
+
+	</div> 
+	</div>
